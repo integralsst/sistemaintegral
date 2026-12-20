@@ -1,244 +1,374 @@
 "use client";
 
-import React, { useState, KeyboardEvent } from 'react';
-import { Search, PenTool, Users, Activity } from 'lucide-react';
-import { motion, AnimatePresence, Variants, Transition } from 'framer-motion';
+import React, { useRef, useState } from "react";
+import {
+  Activity,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  PenTool,
+  Search,
+  Users,
+} from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 
-// --- Tipado Estricto ---
 interface ProcessStep {
   id: string;
+  phase: string;
   title: string;
   description: string;
+  deliverables: [string, string, string];
   icon: React.ElementType;
-  bgGradient: string;
 }
 
-// Curva Bezier para Layout 
-const layoutTransition: Transition = {
-  type: "tween",
-  ease: [0.16, 1, 0.3, 1],
-  duration: 0.8,
-};
-
-// Variantes para la revelación del texto interior
-const textRevealVariants: Variants = {
-  hidden: { y: "100%", opacity: 0 },
-  visible: { 
-    y: "0%", 
-    opacity: 1, 
-    transition: { type: "tween", ease: [0.16, 1, 0.3, 1], duration: 0.7 } 
-  }
-};
+const APPLE_EASE = [0.16, 1, 0.3, 1] as const;
 
 const steps: ProcessStep[] = [
   {
     id: "01",
+    phase: "Fase 01",
     title: "Diagnóstico Inicial",
-    description: "Evaluación milimétrica frente al Decreto 1072 y Resolución 0312. Mapeamos sus vulnerabilidades legales sin fricciones en su operación.",
+    description:
+      "Evaluación milimétrica frente al Decreto 1072 y Resolución 0312. Mapeamos sus vulnerabilidades legales sin fricciones en su operación.",
+    deliverables: [
+      "Evaluación de estándares mínimos",
+      "Mapa de brechas normativas",
+      "Plan de choque priorizado",
+    ],
     icon: Search,
-    bgGradient: "from-slate-100 to-slate-200"
   },
   {
     id: "02",
+    phase: "Fase 02",
     title: "Diseño Estratégico",
-    description: "Arquitectura de matrices de riesgo y políticas corporativas. No usamos plantillas; construimos un blindaje a la medida de su empresa.",
+    description:
+      "Arquitectura de matrices de riesgo y políticas corporativas. No usamos plantillas; construimos un blindaje a la medida de su empresa.",
+    deliverables: [
+      "Matriz de peligros y valoración",
+      "Políticas y documentación SG-SST",
+      "Cronograma anual de intervención",
+    ],
     icon: PenTool,
-    bgGradient: "from-blue-50 to-indigo-100"
   },
   {
     id: "03",
+    phase: "Fase 03",
     title: "Implementación",
-    description: "Despliegue táctico. Capacitamos a su equipo y consolidamos comités operativos (COPASST), transformando la teoría legal en cultura organizacional.",
+    description:
+      "Despliegue táctico. Capacitamos a su equipo y consolidamos comités operativos (COPASST), transformando la teoría legal en cultura organizacional.",
+    deliverables: [
+      "Conformación de comités y brigadas",
+      "Capacitaciones y experiencias en campo",
+      "Ejecución de controles operativos",
+    ],
     icon: Users,
-    bgGradient: "from-indigo-50 to-blue-100"
   },
   {
     id: "04",
+    phase: "Fase 04",
     title: "Auditoría Continua",
-    description: "Monitoreo constante mediante indicadores de alta precisión. Garantizamos la mejora continua y blindamos su empresa ante inspecciones.",
+    description:
+      "Monitoreo constante mediante indicadores de alta precisión. Garantizamos la mejora continua y blindamos su empresa ante inspecciones.",
+    deliverables: [
+      "Indicadores de gestión y trazabilidad",
+      "Auditoría interna y revisión gerencial",
+      "Acompañamiento ante entes de control",
+    ],
     icon: Activity,
-    bgGradient: "from-gray-50 to-slate-200"
-  }
+  },
 ];
 
 export default function FluidProcessSteps() {
-  const [activeStep, setActiveStep] = useState<number>(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>, index: number) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      setActiveStep(index);
-    }
+  const mobileTimelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: mobileTimelineRef,
+    offset: ["start 75%", "end 70%"],
+  });
+  const smoothScaleY = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  const selectStep = (nextIndex: number) => {
+    if (nextIndex < 0 || nextIndex >= steps.length || nextIndex === activeIndex) return;
+    setDirection(nextIndex > activeIndex ? 1 : -1);
+    setActiveIndex(nextIndex);
   };
 
+  const current = steps[activeIndex];
+  const CurrentIcon = current.icon;
+  const progressPercent = (activeIndex / (steps.length - 1)) * 100;
+
   return (
-    <section className="w-full min-h-[100svh] bg-[#FAFAFA] text-gray-900 py-16 md:py-24 px-4 sm:px-6 lg:px-8 font-sans flex flex-col items-center justify-center overflow-hidden">
-      
-      {/* Cabecera */}
-      <div className="max-w-[1400px] mx-auto w-full mb-12 md:mb-16">
-        <motion.div 
+    <section className="w-full bg-[#FAFAFA] text-[#1d1d1f] py-24 md:py-32 px-4 sm:px-6 lg:px-8 font-sans overflow-hidden border-t border-gray-100">
+      <div className="max-w-7xl mx-auto w-full">
+        {/* Cabecera unificada */}
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={layoutTransition}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-8 transform-gpu"
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.7, ease: APPLE_EASE }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-20"
         >
           <div className="max-w-3xl">
-            <h2 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-[0.95]">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-[0.98] text-[#1d1d1f]">
               El Sistema <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-400 to-gray-600">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500">
                 Integral.
               </span>
             </h2>
           </div>
-          <p className="text-lg text-gray-500 font-medium max-w-sm leading-relaxed">
-            Metodología de alta precisión en 4 fases para la protección legal y operativa de su organización.
+          <p className="text-base sm:text-lg text-[#86868b] font-medium max-w-sm leading-relaxed">
+            Metodología de alta precisión en 4 fases para la protección legal y operativa de su
+            organización.
           </p>
         </motion.div>
-      </div>
 
-      {/* Contenedor Principal */}
-      <div className="max-w-[1400px] mx-auto w-full flex flex-col md:flex-row gap-3 md:gap-4 md:h-[70vh] md:min-h-[600px]">
-        {steps.map((step, index) => {
-          const isActive = activeStep === index;
+        {/* ===================== DESKTOP: LÍNEA DE TIEMPO HORIZONTAL INTERACTIVA ===================== */}
+        <div className="hidden md:block">
+          {/* Riel + Nodos de Fase 01 a 04 */}
+          <div className="relative px-8 mb-12">
+            {/* Línea base gris */}
+            <div className="absolute top-7 left-14 right-14 h-[2px] bg-gray-200 rounded-full" />
 
-          return (
-            <motion.div
-              key={step.id}
-              layout
-              onClick={() => setActiveStep(index)}
-              onKeyDown={(e) => handleKeyDown(e, index)}
-              tabIndex={0}
-              role="button"
-              aria-expanded={isActive}
-              transition={{ layout: layoutTransition }}
-              // will-change-transform y transform-gpu fuerzan el hardware acceleration
-              className={`
-                relative cursor-pointer overflow-hidden rounded-[2rem] md:rounded-[2.5rem]
-                bg-gradient-to-br ${step.bgGradient}
-                border border-black/[0.04] shadow-inner focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/50
-                group flex flex-col transition-colors duration-500 transform-gpu will-change-transform
-                ${isActive 
-                  ? 'flex-[0.7] h-auto min-h-[420px] md:min-h-0' 
-                  : 'flex-[0.1] h-[84px] md:h-auto hover:bg-gray-100/50'
-                }
-              `}
-            >
-              {/* Header Inactivo (Icono + Badge) */}
-              <motion.div 
-                layout="position"
-                transition={{ layout: layoutTransition }}
-                className={`
-                  p-5 md:p-8 flex items-center justify-between z-20 shrink-0 transform-gpu
-                  ${isActive ? 'flex-row' : 'flex-row md:flex-col md:justify-start md:h-full md:gap-6'}
-                `}
-              >
-                <div className={`
-                  flex items-center justify-center rounded-2xl bg-white shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-gray-100
-                  transition-all duration-500 ease-out
-                  ${isActive ? 'w-12 h-12 md:w-14 md:h-14 opacity-0 absolute pointer-events-none' : 'w-11 h-11 md:w-16 md:h-16 group-hover:scale-105 group-hover:shadow-md opacity-100 relative'}
-                `}>
-                  <step.icon className={`text-blue-600 ${isActive ? 'w-5 h-5 md:w-6 md:h-6' : 'w-5 h-5 md:w-7 md:h-7'}`} />
-                </div>
-                
-                {!isActive && (
-                  <span className="hidden md:block text-2xl font-bold text-gray-400/60 -rotate-90 origin-center whitespace-nowrap mt-12 transition-colors group-hover:text-gray-500/80">
-                    Fase {step.id}
-                  </span>
-                )}
-                
-                {!isActive && (
-                  <div className="md:hidden flex items-center gap-3">
-                    <span className="text-lg font-bold text-gray-700">{step.title}</span>
-                    <span className="text-sm font-bold text-gray-400">0{index + 1}</span>
-                  </div>
-                )}
-              </motion.div>
+            {/* Línea de progreso animada azul-cian */}
+            <div className="absolute top-7 left-14 right-14 h-[2px] overflow-hidden rounded-full">
+              <motion.div
+                className="h-full bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 origin-left"
+                animate={{ width: `${progressPercent}%` }}
+                transition={{ type: "spring", stiffness: 180, damping: 26 }}
+              />
+            </div>
 
-              {/* Contenido Expandido */}
-              <AnimatePresence>
-                {isActive && (
-                  <motion.div
-                    initial={{ opacity: 0, filter: "blur(4px)", scale: 0.98 }}
-                    animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-                    exit={{ opacity: 0, transition: { duration: 0.1 } }}
-                    transition={{ duration: 0.4, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-x-0 bottom-0 p-4 md:p-8 z-30 h-full flex flex-col justify-end pointer-events-none transform-gpu"
+            {/* 4 Nodos */}
+            <div className="relative z-10 grid grid-cols-4 gap-4">
+              {steps.map((step, index) => {
+                const Icon = step.icon;
+                const isActive = index === activeIndex;
+                const isCompleted = index < activeIndex;
+
+                return (
+                  <button
+                    key={step.id}
+                    type="button"
+                    onClick={() => selectStep(index)}
+                    className="group flex flex-col items-center text-center cursor-pointer focus:outline-none"
                   >
-                    <div className="relative overflow-hidden bg-white/80 backdrop-blur-xl md:backdrop-blur-2xl border border-white/80 rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-12 shadow-[0_8px_40px_rgba(0,0,0,0.06)] h-full flex flex-col md:flex-row gap-6 md:gap-12 w-full max-w-full pointer-events-auto transform-gpu">
-                      
-                      {/* Textura de Ruido SVG: Oculta en móviles (hidden md:block) para evitar lag de repintado */}
-                      <div 
-                        className="absolute inset-0 opacity-[0.04] mix-blend-overlay pointer-events-none hidden md:block"
-                        style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}
-                      />
+                    <div className="relative flex items-center justify-center">
+                      {isActive && (
+                        <motion.span
+                          layoutId="sis-timeline-glow"
+                          transition={{ type: "spring", stiffness: 260, damping: 24 }}
+                          className="absolute -inset-2 rounded-full bg-gradient-to-r from-blue-600/20 to-cyan-500/20 blur-xs"
+                        />
+                      )}
 
-                      {/* Columna Izquierda: Identidad Numérica */}
-                      <div className="relative z-10 flex flex-col justify-between items-start md:w-1/3 border-b md:border-b-0 md:border-r border-gray-200/50 pb-5 md:pb-0 md:pr-12 shrink-0">
-                        <div className="w-14 h-14 rounded-full bg-blue-600/10 flex items-center justify-center text-blue-600 mb-8 hidden md:flex">
-                           <step.icon className="w-6 h-6" />
-                        </div>
-                        
-                        <div className="w-full">
-                          <span className="text-blue-600 font-bold tracking-[0.2em] text-[10px] md:text-xs uppercase mb-2 block">
-                            Fase del Proceso
-                          </span>
-                          <span className="text-6xl md:text-8xl font-black text-gray-900 tracking-tighter leading-none -ml-1">
-                            {step.id}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Columna Derecha: Tipografía */}
-                      <div className="relative z-10 flex flex-col justify-end md:w-2/3 h-full">
-                        <motion.div
-                          initial="hidden"
-                          animate="visible"
-                          variants={{
-                            visible: { transition: { staggerChildren: 0.1 } }
-                          }}
-                          className="flex flex-col h-full justify-between"
-                        >
-                          <div className="overflow-hidden pb-3 -mb-3 mb-4 md:mb-6 mt-auto">
-                            <motion.h3 
-                              variants={textRevealVariants}
-                              className="text-3xl md:text-5xl font-black text-gray-900 tracking-tight leading-[1.15]"
-                            >
-                              {step.title}
-                            </motion.h3>
-                          </div>
-                          
-                          <motion.div variants={textRevealVariants}>
-                            <p className="text-gray-600 text-base md:text-lg lg:text-xl font-medium leading-relaxed max-w-xl">
-                              {step.description}
-                            </p>
-                          </motion.div>
-                        </motion.div>
-                      </div>
-
+                      <motion.div
+                        animate={{ scale: isActive ? 1.08 : 1 }}
+                        transition={{ type: "spring", stiffness: 320, damping: 22 }}
+                        className={`relative flex h-14 w-14 items-center justify-center rounded-full border-2 transition-colors duration-300 ${
+                          isActive
+                            ? "border-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 text-white shadow-[0_10px_28px_rgba(37,99,235,0.35)]"
+                            : isCompleted
+                              ? "border-blue-500 bg-blue-50 text-blue-600"
+                              : "border-gray-200 bg-white text-gray-400 group-hover:border-blue-300 group-hover:text-blue-500"
+                        }`}
+                      >
+                        {isCompleted ? (
+                          <Check className="h-5 w-5 stroke-[2.5]" />
+                        ) : (
+                          <Icon className="h-5 w-5" strokeWidth={1.9} />
+                        )}
+                      </motion.div>
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
 
-              {/* Decoración de Fondo Abstracta (Mix-blend eliminado en móvil para rendimiento) */}
-              <AnimatePresence>
-                {isActive && (
-                  <motion.div 
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0, transition: { duration: 0.1 } }}
-                    transition={{ duration: 0.8 }}
-                    className="absolute inset-0 z-10 pointer-events-none md:mix-blend-multiply"
-                    style={{
-                      background: 'radial-gradient(circle at 70% 30%, rgba(37, 99, 235, 0.10) 0%, transparent 60%)'
-                    }}
-                  />
-                )}
-              </AnimatePresence>
+                    <span
+                      className={`mt-4 font-mono text-[11px] font-bold uppercase tracking-widest transition-colors ${
+                        isActive
+                          ? "text-blue-600"
+                          : isCompleted
+                            ? "text-blue-500/80"
+                            : "text-gray-400"
+                      }`}
+                    >
+                      {step.phase}
+                    </span>
+                    <span
+                      className={`mt-1 text-sm lg:text-base font-bold tracking-tight transition-colors ${
+                        isActive
+                          ? "text-[#1d1d1f]"
+                          : "text-gray-500 group-hover:text-[#1d1d1f]"
+                      }`}
+                    >
+                      {step.title}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-            </motion.div>
-          );
-        })}
+          {/* Escenario dinámico de detalle de la fase activa */}
+          <div className="relative overflow-hidden rounded-[2.25rem] border border-black/[0.06] bg-white shadow-[0_24px_70px_-20px_rgba(15,23,42,0.09)]">
+            <AnimatePresence mode="wait" custom={direction}>
+              <motion.div
+                key={current.id}
+                custom={direction}
+                initial={{ opacity: 0, x: direction * 32 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: direction * -32 }}
+                transition={{ duration: 0.42, ease: APPLE_EASE }}
+                className="grid grid-cols-12 gap-8 p-10 lg:p-14 items-center"
+              >
+                {/* Columna izquierda: Número gigante + Ícono */}
+                <div className="col-span-4 flex flex-col justify-between border-r border-gray-100 pr-8">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 mb-8">
+                    <CurrentIcon className="h-6 w-6" strokeWidth={1.8} />
+                  </div>
+                  <div>
+                    <span className="block font-mono text-xs font-bold uppercase tracking-[0.2em] text-blue-600 mb-2">
+                      {current.phase} de 04
+                    </span>
+                    <span className="block text-8xl font-black tracking-tighter leading-none bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 select-none">
+                      {current.id}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Columna derecha: Descripción + entregables + navegación */}
+                <div className="col-span-8 flex flex-col justify-between space-y-6">
+                  <div>
+                    <h3 className="text-3xl lg:text-4xl font-black tracking-tighter text-[#1d1d1f]">
+                      {current.title}
+                    </h3>
+                    <p className="mt-3 text-base lg:text-lg text-[#515154] leading-relaxed max-w-2xl">
+                      {current.description}
+                    </p>
+                  </div>
+
+                  {/* Lista editorial limpia */}
+                  <ul className="divide-y divide-gray-100 border-t border-b border-gray-100">
+                    {current.deliverables.map((item, i) => (
+                      <motion.li
+                        key={item}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35, delay: 0.08 + i * 0.06, ease: APPLE_EASE }}
+                        className="flex items-center gap-3.5 py-3 text-sm font-medium text-[#1d1d1f]"
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 shrink-0" />
+                        {item}
+                      </motion.li>
+                    ))}
+                  </ul>
+
+                  {/* Controles Anterior / Siguiente */}
+                  <div className="flex items-center justify-between pt-1">
+                    <div className="flex items-center gap-1.5">
+                      {steps.map((s, idx) => (
+                        <button
+                          key={s.id}
+                          type="button"
+                          onClick={() => selectStep(idx)}
+                          aria-label={`Ir a ${s.phase}`}
+                          className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                            idx === activeIndex
+                              ? "w-8 bg-gradient-to-r from-blue-600 to-cyan-500"
+                              : "w-2 bg-gray-200 hover:bg-gray-300"
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => selectStep(activeIndex - 1)}
+                        disabled={activeIndex === 0}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                        Anterior
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          selectStep(activeIndex === steps.length - 1 ? 0 : activeIndex + 1)
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 hover:opacity-95 px-5 py-2 text-xs font-semibold text-white shadow-sm transition-opacity cursor-pointer"
+                      >
+                        {activeIndex === steps.length - 1 ? "Volver a Fase 01" : "Siguiente fase"}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* ===================== MÓVIL: LÍNEA DE TIEMPO VERTICAL CON SCROLL ===================== */}
+        <div ref={mobileTimelineRef} className="md:hidden relative pl-9 space-y-6">
+          {/* Línea vertical base */}
+          <div className="absolute top-3 bottom-3 left-3.5 w-[2px] bg-gray-200 rounded-full" />
+          {/* Línea vertical animada al hacer scroll */}
+          <motion.div
+            style={{ scaleY: smoothScaleY }}
+            className="absolute top-3 bottom-3 left-3.5 w-[2px] origin-top bg-gradient-to-b from-blue-600 via-blue-500 to-cyan-500 rounded-full"
+          />
+
+          {steps.map((step, index) => {
+            const Icon = step.icon;
+            return (
+              <motion.div
+                key={step.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: index * 0.06, ease: APPLE_EASE }}
+                className="relative"
+              >
+                {/* Nodo circular sobre la línea */}
+                <span className="absolute -left-9 top-5 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md">
+                  <Icon className="h-3.5 w-3.5" />
+                </span>
+
+                <div className="rounded-3xl border border-black/[0.06] bg-white p-6 shadow-sm space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-blue-600">
+                      {step.phase}
+                    </span>
+                    <span className="font-black text-2xl tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-500">
+                      {step.id}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-black tracking-tight text-[#1d1d1f]">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-[#515154] leading-relaxed">{step.description}</p>
+                  <ul className="pt-2 border-t border-gray-100 space-y-1.5">
+                    {step.deliverables.map((item) => (
+                      <li key={item} className="flex items-center gap-2 text-xs font-medium text-gray-700">
+                        <span className="h-1.5 w-1.5 rounded-full bg-blue-500 shrink-0" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
