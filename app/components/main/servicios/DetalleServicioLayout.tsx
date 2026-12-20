@@ -198,15 +198,25 @@ export default function DetalleServicioLayout({ data }: LayoutProps) {
                   </p>
 
                   <div className="space-y-4">
-                    <button className="w-full bg-[var(--color-sis-light)] text-black font-bold text-[15px] px-6 py-4 rounded-2xl flex items-center justify-center gap-2 hover:bg-white transition-colors duration-300 shadow-[0_0_20px_rgba(42,183,246,0.3)]">
+                    <a
+                      href="https://wa.link/l2whb7"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full bg-[var(--color-sis-light)] text-black font-bold text-[15px] px-6 py-4 rounded-2xl flex items-center justify-center gap-2 hover:bg-white transition-colors duration-300 shadow-[0_0_20px_rgba(42,183,246,0.3)]"
+                    >
                       <CalendarCheck size={20} />
                       Agendar Asesoría
-                    </button>
+                    </a>
                     
-                    <button className="w-full bg-white/5 border border-white/10 text-white font-semibold text-[15px] px-6 py-4 rounded-2xl flex items-center justify-center gap-2 hover:bg-white/10 transition-colors duration-300">
+                    <a
+                      href="https://wa.link/l2whb7"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full bg-white/5 border border-white/10 text-white font-semibold text-[15px] px-6 py-4 rounded-2xl flex items-center justify-center gap-2 hover:bg-white/10 transition-colors duration-300"
+                    >
                       <MessageCircle size={20} />
                       WhatsApp
-                    </button>
+                    </a>
                   </div>
                 </div>
               </Reveal>

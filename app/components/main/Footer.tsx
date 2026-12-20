@@ -30,10 +30,10 @@ const itemVariants: Variants = {
 
 // --- Datos Funcionales (Rutas Reales) ---
 const companyLinks = [
-  { label: 'Inicio', href: '/' },
-  { label: 'Nosotros', href: '/#nosotros' },
-  { label: 'Blog Técnico', href: '/blog' },
-  { label: 'Contacto', href: '/contacto' }
+  { label: 'Inicio', href: '/', external: false },
+  { label: 'Nosotros', href: '/#nosotros', external: false },
+  { label: 'Blog Técnico', href: '/blog', external: false },
+  { label: 'Contacto', href: 'https://wa.link/l2whb7', external: true }
 ];
 
 const serviceLinks = [
@@ -127,7 +127,7 @@ export default function Footer() {
               <div className="flex items-center gap-3">
                 {[
                   { icon: <LinkedinIcon size={16} />, label: "LinkedIn", href: "https://linkedin.com" },
-                  { icon: <InstagramIcon size={16} />, label: "Instagram", href: "https://instagram.com" }
+                  { icon: <InstagramIcon size={16} />, label: "Instagram", href: "https://www.instagram.com/sis_sgsst/" }
                 ].map((social, idx) => (
                   <motion.a 
                     key={idx}
@@ -153,10 +153,17 @@ export default function Footer() {
                 <ul className="space-y-2.5">
                   {companyLinks.map((item, idx) => (
                     <li key={idx}>
-                      <Link href={item.href} className="group flex items-center gap-2 text-gray-400 hover:text-white font-medium transition-colors text-xs md:text-sm">
-                        {item.label}
-                        <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-2 translate-y-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300 ease-out hidden sm:block" />
-                      </Link>
+                      {item.external ? (
+                        <a href={item.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 text-gray-400 hover:text-white font-medium transition-colors text-xs md:text-sm">
+                          {item.label}
+                          <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-2 translate-y-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300 ease-out hidden sm:block" />
+                        </a>
+                      ) : (
+                        <Link href={item.href} className="group flex items-center gap-2 text-gray-400 hover:text-white font-medium transition-colors text-xs md:text-sm">
+                          {item.label}
+                          <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-2 translate-y-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300 ease-out hidden sm:block" />
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

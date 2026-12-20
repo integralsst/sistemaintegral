@@ -165,14 +165,14 @@ export default function Navbar() {
               BLOG
             </Link>
 
-            <Link href="/contacto" className={`px-5 py-2 rounded-full text-sm font-semibold text-[var(--color-sis-light)] transition-all duration-300 tracking-wide ml-2 ${isTransparentMode ? 'hover:bg-[var(--color-sis-light)]/20' : 'hover:bg-blue-50'}`}>
+            <a href="https://wa.link/l2whb7" target="_blank" rel="noopener noreferrer" className={`px-5 py-2 rounded-full text-sm font-semibold text-[var(--color-sis-light)] transition-all duration-300 tracking-wide ml-2 ${isTransparentMode ? 'hover:bg-[var(--color-sis-light)]/20' : 'hover:bg-blue-50'}`}>
               CONTÁCTENOS
-            </Link>
+            </a>
           </div>
 
           <div className="flex items-center gap-4 relative z-50">
             <div className={`hidden md:flex items-center gap-3 border-r pr-4 transition-colors duration-500 ${isTransparentMode ? 'border-white/10' : 'border-gray-200'}`}>
-              <a href="#" className={`p-2 bg-transparent rounded-full transition-all duration-300 ${iconClass} ${hoverBgClass}`}>
+              <a href="https://www.instagram.com/sis_sgsst/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={`p-2 bg-transparent rounded-full transition-all duration-300 ${iconClass} ${hoverBgClass}`}>
                 <Instagram className="w-5 h-5" />
               </a>
               <a href="#" className={`p-2 bg-transparent rounded-full transition-all duration-300 ${iconClass} ${hoverBgClass}`}>
@@ -249,13 +249,13 @@ export default function Navbar() {
               </motion.div>
               
               <motion.div variants={mobileItemVariants}>
-                <Link href="/contacto" className="text-4xl font-semibold text-white tracking-tight" onClick={() => setIsMobileMenuOpen(false)}>
+                <a href="https://wa.link/l2whb7" target="_blank" rel="noopener noreferrer" className="text-4xl font-semibold text-white tracking-tight" onClick={() => setIsMobileMenuOpen(false)}>
                   Contáctenos
-                </Link>
+                </a>
               </motion.div>
 
               <motion.div variants={mobileItemVariants} className="flex gap-4 pt-8 mt-auto">
-                <a href="#" className="p-4 bg-white/10 rounded-full text-white hover:bg-blue-500 transition-colors">
+                <a href="https://www.instagram.com/sis_sgsst/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-4 bg-white/10 rounded-full text-white hover:bg-blue-500 transition-colors">
                   <Instagram className="w-6 h-6" />
                 </a>
                 <a href="#" className="p-4 bg-white/10 rounded-full text-white hover:bg-blue-500 transition-colors">
