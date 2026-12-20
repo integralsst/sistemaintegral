@@ -117,10 +117,14 @@ model Pqrsf {
   correoElectronico String             @db.VarChar(190)
   telefonoPrincipal String             @db.VarChar(30)
   telefonoAdicional String?            @db.VarChar(30)
-  objeto            ObjetoPqrsf
-  descripcion       String             @db.Text
-  autorizacionDatos Boolean            @default(true)
-  estado            EstadoPqrsf        @default(PENDIENTE)
+  objeto                ObjetoPqrsf
+  descripcion           String             @db.Text
+  autorizacionDatos     Boolean            @default(true)
+  autorizacionComercial Boolean            @default(false)
+  autorizacionFecha     DateTime           @default(now())
+  formularioOrigen      String             @default("/pqr") @db.VarChar(80)
+  politicaVersion       String             @default("Versión 2.0") @db.VarChar(32)
+  estado                EstadoPqrsf        @default(PENDIENTE)
   ipHash            String?            @db.Char(64)
   creadoEn          DateTime           @default(now())
   actualizadoEn     DateTime           @updatedAt

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Swal from "sweetalert2";
-import { AlertTriangle, CheckCircle2, Send, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Send, ShieldCheck } from "lucide-react";
 import { SIS_LEGAL } from "@/lib/legal-config";
 
 const TIPOS_DOCUMENTO = [
@@ -33,7 +33,8 @@ interface PqrsfFormState {
   telefonoAdicional: string;
   objeto: string;
   descripcion: string;
-  autorizacionDatos: "" | "1" | "0";
+  autorizacionDatos: boolean;
+  autorizacionComercial: boolean;
 }
 
 const INITIAL_STATE: PqrsfFormState = {
@@ -47,7 +48,8 @@ const INITIAL_STATE: PqrsfFormState = {
   telefonoAdicional: "",
   objeto: "",
   descripcion: "",
-  autorizacionDatos: "",
+  autorizacionDatos: false,
+  autorizacionComercial: false,
 };
 
 const inputClasses =
@@ -60,7 +62,12 @@ export default function PqrsfForm() {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
-    const { name, value } = e.target;
+    const { name, value, type } = e.target;
+    if (type === "checkbox" && "checked" in e.target) {
+      const checked = e.target.checked;
+      setFormData((prev) => ({ ...prev, [name]: checked }));
+      return;
+    }
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -80,7 +87,7 @@ export default function PqrsfForm() {
       return;
     }
 
-    if (formData.autorizacionDatos !== "1") {
+    if (!formData.autorizacionDatos) {
       await Swal.fire({
         title: "Autorización requerida",
         text: "Debes autorizar el tratamiento de datos personales para radicar tu solicitud.",
@@ -92,12 +99,16 @@ export default function PqrsfForm() {
 
     setSubmitting(true);
     try {
+      const formularioOrigen =
+        typeof window !== "undefined" ? window.location.pathname : "/pqr";
       const response = await fetch("/api/pqrsf", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          autorizacionDatos: true,
+          autorizacionDatos: formData.autorizacionDatos,
+          autorizacionComercial: formData.autorizacionComercial,
+          formularioOrigen,
         }),
       });
 
@@ -133,7 +144,7 @@ export default function PqrsfForm() {
     }
   };
 
-  const isDisabled = formData.autorizacionDatos !== "1" || submitting;
+  const isDisabled = !formData.autorizacionDatos || submitting;
 
   return (
     <form
@@ -377,60 +388,53 @@ export default function PqrsfForm() {
         />
       </div>
 
-      {/* Autorización de tratamiento de datos */}
-      <div className="rounded-2xl border border-gray-200 bg-[#F5F5F7]/70 p-5 space-y-4">
-        <p className="text-xs sm:text-sm leading-relaxed text-gray-700">
-          He leído y autorizo de manera voluntaria, previa, expresa e informada a{" "}
-          <strong>{SIS_LEGAL.razonSocial}</strong> para tratar mis datos personales, acorde con la{" "}
-          <Link
-            href="/politica-privacidad"
-            className="font-semibold text-[#080a9c] underline underline-offset-2 hover:text-[#2ab7f6] transition-colors"
-          >
-            Política de Tratamiento de Datos Personales
-          </Link>{" "}
-          para los fines relacionados con la atención y respuesta de esta solicitud.
-        </p>
+      {/* Autorizaciones de tratamiento de datos (separadas) */}
+      <div className="rounded-2xl border border-gray-200 bg-[#F5F5F7]/70 divide-y divide-gray-200/80 overflow-hidden">
+        <label className="flex items-start gap-3.5 p-5 cursor-pointer hover:bg-white/60 transition-colors">
+          <input
+            type="checkbox"
+            name="autorizacionDatos"
+            checked={formData.autorizacionDatos}
+            onChange={handleChange}
+            required
+            disabled={submitting}
+            className="mt-1 h-4 w-4 shrink-0 rounded border-gray-300 accent-blue-600 cursor-pointer"
+          />
+          <span className="space-y-1 text-xs sm:text-sm leading-relaxed text-gray-800">
+            <span className="block">
+              He leído la{" "}
+              <Link
+                href="/politica-privacidad"
+                className="font-semibold text-blue-600 underline underline-offset-2 hover:text-blue-700 transition-colors"
+              >
+                Política de Tratamiento de Datos Personales
+              </Link>{" "}
+              de <strong>SIS S.A.S.</strong> y autorizo el tratamiento de mis datos personales
+              para gestionar, tramitar y responder mi solicitud. *
+            </span>
+            <span className="block text-xs text-gray-500">
+              Cuando la autorización sea legalmente exigible.
+            </span>
+          </span>
+        </label>
 
-        <div className="flex flex-wrap items-center gap-6">
-          <label className="flex items-center gap-2.5 cursor-pointer text-sm font-semibold text-gray-900">
-            <input
-              type="radio"
-              name="autorizacionDatos"
-              value="1"
-              checked={formData.autorizacionDatos === "1"}
-              onChange={handleChange}
-              required
-              disabled={submitting}
-              className="h-4 w-4 accent-[#080a9c]"
-            />
-            Autorizo
-          </label>
-
-          <label className="flex items-center gap-2.5 cursor-pointer text-sm font-semibold text-gray-900">
-            <input
-              type="radio"
-              name="autorizacionDatos"
-              value="0"
-              checked={formData.autorizacionDatos === "0"}
-              onChange={handleChange}
-              required
-              disabled={submitting}
-              className="h-4 w-4 accent-[#080a9c]"
-            />
-            No autorizo
-          </label>
-        </div>
-
-        {formData.autorizacionDatos === "0" && (
-          <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs sm:text-sm text-red-800">
-            <AlertTriangle className="h-5 w-5 shrink-0 text-red-600 mt-0.5" />
-            <p>
-              <strong>Aviso importante:</strong> Para poder radicar y dar respuesta a tu solicitud, es
-              indispensable autorizar el tratamiento de tus datos personales conforme a la Ley 1581 de
-              2012.
-            </p>
-          </div>
-        )}
+        <label className="flex items-start gap-3.5 p-5 cursor-pointer hover:bg-white/60 transition-colors">
+          <input
+            type="checkbox"
+            name="autorizacionComercial"
+            checked={formData.autorizacionComercial}
+            onChange={handleChange}
+            disabled={submitting}
+            className="mt-1 h-4 w-4 shrink-0 rounded border-gray-300 accent-blue-600 cursor-pointer"
+          />
+          <span className="space-y-1 text-xs sm:text-sm leading-relaxed text-gray-800">
+            <span className="block">
+              Autorizo el envío de información comercial, novedades, ofertas y servicios de{" "}
+              <strong>SIS S.A.S.</strong>
+            </span>
+            <span className="block text-xs text-gray-500">Autorización opcional.</span>
+          </span>
+        </label>
       </div>
 
       <button

@@ -30,6 +30,10 @@ interface PqrsfRecord {
   objeto: ObjetoPqrsf;
   descripcion: string;
   autorizacionDatos: boolean;
+  autorizacionComercial: boolean;
+  autorizacionFecha: string;
+  formularioOrigen: string;
+  politicaVersion: string;
   estado: EstadoPqrsf;
   creadoEn: string;
   actualizadoEn: string;
@@ -435,6 +439,33 @@ export default function PqrsfManager() {
                 <div className="rounded-2xl border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-800 whitespace-pre-wrap">
                   {selected.descripcion}
                 </div>
+              </div>
+
+              {/* Evidencia de autorizaciones */}
+              <div className="rounded-2xl border border-gray-100 bg-gray-50/70 p-4 space-y-2 text-xs text-gray-600">
+                <p className="font-semibold uppercase tracking-wider text-gray-400">
+                  Evidencia de autorizaciones
+                </p>
+                <p>
+                  <strong className="text-gray-800">Tratamiento PQRSF:</strong>{" "}
+                  {selected.autorizacionDatos ? "Autorizado" : "No autorizado"}
+                </p>
+                <p>
+                  <strong className="text-gray-800">Comunicaciones comerciales:</strong>{" "}
+                  {selected.autorizacionComercial ? "Autorizado" : "No autorizado"}
+                </p>
+                <p>
+                  <strong className="text-gray-800">Política informada:</strong>{" "}
+                  {selected.politicaVersion}
+                </p>
+                <p>
+                  <strong className="text-gray-800">Formulario origen:</strong>{" "}
+                  {selected.formularioOrigen}
+                </p>
+                <p>
+                  <strong className="text-gray-800">Fecha de autorización:</strong>{" "}
+                  {formatDate(selected.autorizacionFecha)}
+                </p>
               </div>
 
               <div className="space-y-2">

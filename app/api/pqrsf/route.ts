@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { ObjetoPqrsf, TipoDocumentoPqrsf } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { generateRadicado, hashIp } from "@/lib/pqrsf";
+import { SIS_LEGAL } from "@/lib/legal-config";
 
 export const runtime = "nodejs";
 
@@ -37,7 +38,17 @@ export async function POST(request: Request) {
     const telefonoAdicional = cleanText(body.telefonoAdicional);
     const objeto = cleanText(body.objeto).toUpperCase() as ObjetoPqrsf;
     const descripcion = cleanText(body.descripcion);
-    const autorizacionDatos = body.autorizacionDatos === true || body.autorizacionDatos === "1" || body.autorizacionDatos === 1;
+    const autorizacionDatos =
+      body.autorizacionDatos === true ||
+      body.autorizacionDatos === "1" ||
+      body.autorizacionDatos === 1;
+    const autorizacionComercial =
+      body.autorizacionComercial === true ||
+      body.autorizacionComercial === "1" ||
+      body.autorizacionComercial === 1;
+    const rawOrigen = cleanText(body.formularioOrigen);
+    const formularioOrigen =
+      rawOrigen && rawOrigen.length <= 80 && rawOrigen.startsWith("/") ? rawOrigen : "/pqr";
 
     if (!VALID_DOC_TYPES.has(tipoDocumento)) {
       return NextResponse.json({ error: "Selecciona un tipo de documento válido." }, { status: 400 });
@@ -95,6 +106,10 @@ export async function POST(request: Request) {
         objeto,
         descripcion,
         autorizacionDatos: true,
+        autorizacionComercial,
+        autorizacionFecha: new Date(),
+        formularioOrigen,
+        politicaVersion: SIS_LEGAL.version,
         ipHash: hashIp(ip),
       },
       select: {
