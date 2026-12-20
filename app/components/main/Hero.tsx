@@ -44,11 +44,6 @@ export default function Hero() {
             transition={{ duration: 0.7, ease: EASE }}
             className="lg:col-span-6 flex flex-col items-center text-center lg:items-start lg:text-left"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50/70 px-3.5 py-1 text-[11px] font-semibold tracking-wide text-gray-600 mb-6">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#2ab7f6]" />
-              SG-SST · PESV · Riesgos Laborales
-            </div>
-
             <h1 className="text-[#0A0A0B] text-[2.6rem] sm:text-5xl md:text-[3.75rem] xl:text-[4.25rem] font-extrabold leading-[1.04] tracking-tight mb-5">
               Cumplimiento SST.
               <span className="block text-[#080a9c]">Hecho Simple.</span>
