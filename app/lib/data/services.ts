@@ -21,8 +21,8 @@ export const servicesData: Record<string, ServiceCategory> = {
       "Diseño de planes de emergencia"
     ],
     // Asegúrate de que los nombres coincidan con los archivos en tu carpeta public/images/
-    bannerImage: "/images/banner-documental.png", 
-    verticalImage: "/images/vertical-documental.webp"
+    bannerImage: "/images/portafolio/banner-lineas.jpg", 
+    verticalImage: "/images/portafolio/portafolio-hero.jpg"
   },
   "gestion-a-la-intervencion": {
     id: "gestion-a-la-intervencion",
@@ -34,8 +34,8 @@ export const servicesData: Record<string, ServiceCategory> = {
       "Evaluación de puestos de trabajo",
       "Seguimiento a las recomendaciones médicas"
     ],
-    bannerImage: "/images/banner-intervencion.webp",
-    verticalImage: "/images/vertical-intervencion.webp"
+    bannerImage: "/images/portafolio/espacios-confinados.jpg",
+    verticalImage: "/images/portafolio/seguridad-industrial.jpg"
   },
   "gestion-a-emergencias": {
     id: "gestion-a-emergencias",
@@ -47,8 +47,8 @@ export const servicesData: Record<string, ServiceCategory> = {
       "Inspección de equipos de emergencia (extintores, botiquines, etc.)",
       "Elaboración de planes de contingencia"
     ],
-    bannerImage: "/images/banner-emergencias.webp",
-    verticalImage: "/images/vertical-emergencias.webp"
+    bannerImage: "/images/portafolio/emergencias-extintores.jpg",
+    verticalImage: "/images/portafolio/brigada-rcp.jpg"
   },
   "gestion-especializada": {
     id: "gestion-especializada",
@@ -60,7 +60,7 @@ export const servicesData: Record<string, ServiceCategory> = {
       "Fortalecimiento integral y auditoría de los sistemas de gestión",
       "Intervención especializada con equipos profesionales interdisciplinarios"
     ],
-    bannerImage: "/images/banner-especializada.webp",
-    verticalImage: "/images/vertical-especializada.webp"
+    bannerImage: "/images/portafolio/riesgo-electrico.jpg",
+    verticalImage: "/images/portafolio/vr-simulacion.jpg"
   }
 };

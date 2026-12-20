@@ -21,7 +21,7 @@ const serviceCategories: ServiceCategory[] = [
     icon: <FileText size={28} strokeWidth={1.5} />,
     title: "Gestión Documental",
     description: "Estructuración normativa, diseño de políticas y consolidación del SG-SST alineado a la legislación vigente de manera impecable.",
-    imagePath: "/images/gestion-documental.webp",
+    imagePath: "/images/portafolio/banner-lineas.jpg",
     span: "md:col-span-12 lg:col-span-8" // Tarjeta Ancha
   },
   {
@@ -29,7 +29,7 @@ const serviceCategories: ServiceCategory[] = [
     icon: <ShieldCheck size={28} strokeWidth={1.5} />,
     title: "Intervención Operativa",
     description: "Inspecciones y evaluación continua de riesgos en tiempo real.",
-    imagePath: "/images/intervencion.webp",
+    imagePath: "/images/portafolio/espacios-confinados.jpg",
     span: "md:col-span-12 lg:col-span-4" // Tarjeta Cuadrada
   },
   {
@@ -37,7 +37,7 @@ const serviceCategories: ServiceCategory[] = [
     icon: <Flame size={28} strokeWidth={1.5} />,
     title: "Gestión a Emergencias",
     description: "Formación táctica de brigadas y simulacros de alta precisión.",
-    imagePath: "/images/emergencias.webp",
+    imagePath: "/images/portafolio/emergencias-extintores.jpg",
     span: "md:col-span-12 lg:col-span-4" // Tarjeta Cuadrada
   },
   {
@@ -45,7 +45,7 @@ const serviceCategories: ServiceCategory[] = [
     icon: <Briefcase size={28} strokeWidth={1.5} />,
     title: "Gestión Especializada",
     description: "Asesoría avanzada en tareas de alto riesgo, riesgo psicosocial, higiene industrial y vigilancia epidemiológica para empresas.",
-    imagePath: "/images/especializada.webp",
+    imagePath: "/images/portafolio/riesgo-electrico.jpg",
     span: "md:col-span-12 lg:col-span-8" // Tarjeta Ancha
   }
 ];

@@ -1,14 +1,19 @@
 "use client";
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion, useInView, Variants } from 'framer-motion';
+import { AnimatePresence, motion, useInView, Variants } from 'framer-motion';
 import { 
   ArrowLeft, CheckCircle2, ChevronRight, CalendarCheck, 
-  MessageCircle, FileText, ShieldCheck, TrendingUp, Zap
+  MessageCircle, FileText, ShieldCheck, TrendingUp, Zap,
+  Download, ExternalLink, X
 } from 'lucide-react';
-import { ServiceCategory } from '@/app/lib/data/services'; 
+import { ServiceCategory } from '@/app/lib/data/services';
+
+const BROCHURE_ID = '1sQNAGzCI7N0WNAt849kXcbq886XoGlhG';
+const BROCHURE_PREVIEW_URL = `https://docs.google.com/presentation/d/${BROCHURE_ID}/preview`;
+const BROCHURE_PDF_URL = `https://docs.google.com/presentation/d/${BROCHURE_ID}/export/pdf`;
 
 interface LayoutProps {
   data: ServiceCategory;
@@ -32,6 +37,21 @@ const Reveal = ({ children, delay = 0 }: { children: React.ReactNode, delay?: nu
 };
 
 export default function DetalleServicioLayout({ data }: LayoutProps) {
+  const [brochureOpen, setBrochureOpen] = useState(false);
+
+  useEffect(() => {
+    if (!brochureOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setBrochureOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [brochureOpen]);
   
   // Variantes para listas
   const listContainer: Variants = {
@@ -222,14 +242,18 @@ export default function DetalleServicioLayout({ data }: LayoutProps) {
               </Reveal>
 
               <Reveal delay={0.4}>
-                <button className="w-full bg-gray-50 border border-gray-200 rounded-[2rem] p-6 flex items-center justify-between group hover:bg-white hover:shadow-xl transition-all duration-300">
+                <button
+                  type="button"
+                  onClick={() => setBrochureOpen(true)}
+                  className="w-full bg-gray-50 border border-gray-200 rounded-[2rem] p-6 flex items-center justify-between group hover:bg-white hover:shadow-xl hover:border-blue-200 transition-all duration-300 cursor-pointer"
+                >
                   <div className="flex items-center gap-4">
-                    <div className="bg-white p-3.5 rounded-2xl text-gray-400 group-hover:text-blue-600 shadow-sm border border-gray-100 transition-colors">
+                    <div className="bg-white p-3.5 rounded-2xl text-blue-600 group-hover:bg-blue-600 group-hover:text-white shadow-sm border border-gray-100 transition-colors">
                       <FileText size={24} strokeWidth={1.5} />
                     </div>
                     <div className="text-left">
-                      <span className="block font-bold text-gray-900 mb-1">Descargar Brochure</span>
-                      <span className="block text-xs text-gray-500 font-medium">PDF Document • 2.4 MB</span>
+                      <span className="block font-bold text-gray-900 mb-1">Ver o Descargar Brochure</span>
+                      <span className="block text-xs text-gray-500 font-medium">Portafolio Oficial SIS · PDF</span>
                     </div>
                   </div>
                   <ChevronRight size={20} className="text-gray-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
@@ -241,6 +265,87 @@ export default function DetalleServicioLayout({ data }: LayoutProps) {
           
         </div>
       </div>
+
+      {/* MODAL VISOR Y DESCARGA DE BROCHURE */}
+      <AnimatePresence>
+        {brochureOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setBrochureOpen(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-6"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 16 }}
+              transition={{ type: 'spring', damping: 28, stiffness: 320 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-5xl h-[86vh] bg-[#0A0A0B] border border-white/10 rounded-[2rem] shadow-2xl overflow-hidden flex flex-col"
+            >
+              {/* Header del visor */}
+              <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 border-b border-white/10 bg-white/[0.03]">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-500 flex items-center justify-center text-white shrink-0 shadow-md shadow-blue-500/20">
+                    <FileText size={19} strokeWidth={1.8} />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm sm:text-base font-bold text-white truncate">
+                      Brochure Corporativo · SIS Riesgos Laborales
+                    </h3>
+                    <p className="text-xs text-slate-400 truncate">
+                      {data.title} — Portafolio oficial interactivo
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 sm:gap-2.5">
+                  <a
+                    href={BROCHURE_PDF_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 hover:brightness-110 transition-all shadow-lg shadow-blue-500/25"
+                  >
+                    <Download size={15} />
+                    <span>Descargar PDF</span>
+                  </a>
+
+                  <a
+                    href={BROCHURE_PREVIEW_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Abrir en nueva pestaña"
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 hover:text-white transition-colors"
+                  >
+                    <ExternalLink size={16} />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setBrochureOpen(false)}
+                    aria-label="Cerrar visor"
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 hover:text-white transition-colors cursor-pointer"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Visor embebido */}
+              <div className="relative flex-1 bg-slate-950">
+                <iframe
+                  src={BROCHURE_PREVIEW_URL}
+                  title="Brochure SIS Sistema Integral en Riesgos Laborales"
+                  className="w-full h-full border-0"
+                  allowFullScreen
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }
