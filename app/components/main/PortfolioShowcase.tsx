@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
+import { ArrowUpRight, Plus, X } from "lucide-react";
 
 type Category = "Todas" | "VR y PESV" | "Emergencias" | "Ingeniería" | "Lúdicas y Formación";
 
@@ -212,6 +212,23 @@ const CATEGORIES: Category[] = [
 
 const APPLE_EASE = [0.16, 1, 0.3, 1] as const;
 
+function getBentoSpan(index: number, total: number): string {
+  if (total <= 2) return "md:col-span-6 h-[340px] sm:h-[400px]";
+  if (total === 3) {
+    if (index === 0) return "md:col-span-12 h-[360px] sm:h-[440px]";
+    return "md:col-span-6 h-[320px] sm:h-[360px]";
+  }
+  const pattern = [
+    "md:col-span-7 h-[340px] sm:h-[420px]",
+    "md:col-span-5 h-[340px] sm:h-[420px]",
+    "md:col-span-5 h-[320px] sm:h-[380px]",
+    "md:col-span-7 h-[320px] sm:h-[380px]",
+    "md:col-span-6 h-[320px] sm:h-[360px]",
+    "md:col-span-6 h-[320px] sm:h-[360px]",
+  ];
+  return pattern[index % pattern.length];
+}
+
 export default function PortfolioShowcase() {
   const [activeCategory, setActiveCategory] = useState<Category>("Todas");
   const [selected, setSelected] = useState<PortfolioBanner | null>(null);
@@ -248,8 +265,8 @@ export default function PortfolioShowcase() {
               </span>
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#86868b] leading-relaxed">
-              Haz clic en cada experiencia para conocer cómo la implementamos en campo junto a tu
-              equipo.
+              Explora cómo llevamos la seguridad y salud en el trabajo a la práctica real en cada
+              organización.
             </p>
           </div>
 
@@ -262,7 +279,7 @@ export default function PortfolioShowcase() {
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`relative rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                  className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                     active
                       ? "bg-[#1d1d1f] text-white shadow-sm"
                       : "bg-[#f5f5f7] text-[#6e6e73] hover:bg-gray-200/80 hover:text-[#1d1d1f]"
@@ -275,8 +292,8 @@ export default function PortfolioShowcase() {
           </div>
         </div>
 
-        {/* Grid Apple Design — limpio y sin tags en las esquinas */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {/* Bento Gallery Inmersiva estilo Apple.com */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
           <AnimatePresence mode="popLayout">
             {visibleItems.map((banner, idx) => (
               <motion.button
@@ -284,38 +301,42 @@ export default function PortfolioShowcase() {
                 layout
                 type="button"
                 onClick={() => setSelected(banner)}
-                initial={{ opacity: 0, y: 22 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.45, delay: idx * 0.04, ease: APPLE_EASE }}
-                whileHover={{ y: -6 }}
-                whileTap={{ scale: 0.985 }}
-                className="group relative flex flex-col overflow-hidden rounded-[2rem] bg-[#f5f5f7] border border-black/[0.05] text-left shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_24px_60px_rgba(15,23,42,0.12)] transition-shadow duration-500 cursor-pointer"
+                transition={{ duration: 0.5, delay: idx * 0.04, ease: APPLE_EASE }}
+                whileHover={{ scale: 0.992 }}
+                whileTap={{ scale: 0.98 }}
+                className={`group relative w-full overflow-hidden rounded-[2rem] bg-[#0A0A0B] text-left cursor-pointer shadow-[0_14px_40px_rgba(15,23,42,0.08)] hover:shadow-[0_28px_70px_rgba(15,23,42,0.18)] transition-shadow duration-500 ${getBentoSpan(
+                  idx,
+                  visibleItems.length
+                )}`}
               >
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-gray-100">
-                  <Image
-                    src={banner.image}
-                    alt={banner.title}
-                    fill
-                    className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  />
-                </div>
+                <Image
+                  src={banner.image}
+                  alt={banner.title}
+                  fill
+                  className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 60vw"
+                />
 
-                <div className="flex flex-1 flex-col justify-between p-6 sm:p-7 bg-white">
-                  <div>
-                    <h3 className="text-lg sm:text-[1.15rem] font-bold tracking-tight text-[#1d1d1f] group-hover:text-blue-600 transition-colors">
+                {/* Viñeta cinematográfica inferior */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-500 group-hover:from-black/90" />
+
+                {/* Contenido inferior + botón + estilo Apple */}
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex items-end justify-between gap-4">
+                  <div className="max-w-md">
+                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
                       {banner.title}
                     </h3>
-                    <p className="mt-2 text-sm text-[#86868b] leading-relaxed">
+                    <p className="mt-1.5 text-xs sm:text-sm text-white/75 leading-relaxed line-clamp-2">
                       {banner.subtitle}
                     </p>
                   </div>
 
-                  <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600">
-                    <span>Ver detalle</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </div>
+                  <span className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white transition-all duration-300 group-hover:bg-white group-hover:text-[#1d1d1f] group-hover:rotate-90">
+                    <Plus className="h-5 w-5 stroke-[2]" />
+                  </span>
                 </div>
               </motion.button>
             ))}
@@ -323,7 +344,7 @@ export default function PortfolioShowcase() {
         </motion.div>
       </div>
 
-      {/* Modal Apple Sheet con descripción premium del servicio */}
+      {/* Modal Editorial Apple (sin tarjetas grises) */}
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -332,7 +353,7 @@ export default function PortfolioShowcase() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[150] flex items-center justify-center bg-black/55 backdrop-blur-xl p-4 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-[150] flex items-center justify-center bg-black/60 backdrop-blur-xl p-4 sm:p-6 overflow-y-auto"
           >
             <motion.div
               role="dialog"
@@ -340,21 +361,22 @@ export default function PortfolioShowcase() {
               aria-label={selected.title}
               initial={{ opacity: 0, scale: 0.94, y: 24 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 16 }}
-              transition={{ type: "spring", stiffness: 280, damping: 28 }}
+              exit={{ opacity: 0, scale: 0.96, y: 14 }}
+              transition={{ type: "spring", stiffness: 290, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl overflow-hidden rounded-[2.25rem] bg-white shadow-[0_32px_90px_rgba(0,0,0,0.35)] border border-black/[0.06] my-auto"
+              className="relative w-full max-w-3xl overflow-hidden rounded-[2.25rem] bg-white shadow-[0_32px_100px_rgba(0,0,0,0.4)] my-auto"
             >
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Cerrar detalle"
-                className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md hover:bg-black/75 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-md hover:bg-white hover:text-black transition-colors cursor-pointer"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4.5 w-4.5" />
               </button>
 
-              <div className="relative w-full aspect-[16/9] bg-gray-950">
+              {/* Cabecera fotográfica limpia */}
+              <div className="relative w-full aspect-[16/9] bg-black">
                 <Image
                   src={selected.image}
                   alt={selected.title}
@@ -362,33 +384,38 @@ export default function PortfolioShowcase() {
                   className="object-cover object-center"
                   sizes="(max-width: 768px) 100vw, 768px"
                 />
-              </div>
-
-              <div className="p-6 sm:p-9 space-y-6">
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-black tracking-tighter leading-[1.08] text-[#1d1d1f]">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                <div className="absolute bottom-5 left-6 right-6 sm:bottom-7 sm:left-9 sm:right-9">
+                  <h3 className="text-2xl sm:text-3xl font-black tracking-tighter leading-[1.06] text-white">
                     {selected.title}
                   </h3>
-                  <p className="mt-3 text-sm sm:text-base text-[#515154] leading-relaxed">
-                    {selected.detail}
-                  </p>
                 </div>
+              </div>
 
-                <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {selected.highlights.map((point) => (
-                    <li
+              {/* Cuerpo editorial limpio con líneas finas */}
+              <div className="p-6 sm:p-9 space-y-6">
+                <p className="text-sm sm:text-base text-[#515154] leading-relaxed">
+                  {selected.detail}
+                </p>
+
+                <ul className="divide-y divide-gray-100 border-t border-b border-gray-100">
+                  {selected.highlights.map((point, index) => (
+                    <motion.li
                       key={point}
-                      className="flex items-start gap-2.5 rounded-2xl bg-[#f5f5f7] p-3.5 text-xs sm:text-[13px] font-medium text-[#1d1d1f] leading-snug"
+                      initial={{ opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.35, delay: 0.1 + index * 0.06, ease: APPLE_EASE }}
+                      className="flex items-baseline gap-4 py-3.5 text-sm text-[#1d1d1f]"
                     >
-                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-blue-600/10 text-blue-600">
-                        <Check className="h-3 w-3 stroke-[2.5]" />
+                      <span className="font-mono text-xs font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-500 shrink-0">
+                        0{index + 1}
                       </span>
-                      <span>{point}</span>
-                    </li>
+                      <span className="font-medium leading-snug">{point}</span>
+                    </motion.li>
                   ))}
                 </ul>
 
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-gray-100">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
                   <span className="text-xs text-[#86868b]">
                     Disponible para empresas y convenios ARL en todo el país.
                   </span>
