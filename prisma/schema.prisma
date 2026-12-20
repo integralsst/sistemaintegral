@@ -83,3 +83,49 @@ model PostulacionTalento {
   @@index([correo, creadoEn])
   @@index([ipHash, creadoEn])
 }
+
+enum TipoDocumentoPqrsf {
+  CC
+  CE
+  PEP
+  TI
+  NIT
+}
+
+enum ObjetoPqrsf {
+  PETICION
+  QUEJA
+  RECLAMO
+  SUGERENCIA
+  FELICITACION
+}
+
+enum EstadoPqrsf {
+  PENDIENTE
+  EN_PROCESO
+  RESUELTA
+  RECHAZADA
+}
+
+model Pqrsf {
+  id                String             @id @default(cuid())
+  radicado          String             @unique @db.VarChar(32)
+  tipoDocumento     TipoDocumentoPqrsf
+  numeroDocumento   String             @db.VarChar(40)
+  nombres           String             @db.VarChar(120)
+  apellidos         String             @db.VarChar(120)
+  correoElectronico String             @db.VarChar(190)
+  telefonoPrincipal String             @db.VarChar(30)
+  telefonoAdicional String?            @db.VarChar(30)
+  objeto            ObjetoPqrsf
+  descripcion       String             @db.Text
+  autorizacionDatos Boolean            @default(true)
+  estado            EstadoPqrsf        @default(PENDIENTE)
+  ipHash            String?            @db.Char(64)
+  creadoEn          DateTime           @default(now())
+  actualizadoEn     DateTime           @updatedAt
+
+  @@index([estado, creadoEn])
+  @@index([objeto, creadoEn])
+  @@index([correoElectronico, creadoEn])
+}

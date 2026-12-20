@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   FileText,
   Users,
+  Inbox,
   LogOut,
   Menu,
   X,
@@ -28,6 +29,7 @@ export default function DashboardLayout({
     { name: "Resumen", href: "/dashboard", icon: LayoutDashboard },
     { name: "Artículos", href: "/dashboard/posts", icon: FileText },
     { name: "Postulaciones", href: "/dashboard/postulaciones", icon: Users },
+    { name: "PQRSF", href: "/dashboard/pqrsf", icon: Inbox },
   ];
 
   const mockUser = {

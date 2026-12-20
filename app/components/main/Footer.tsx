@@ -204,9 +204,11 @@ export default function Footer() {
             </p>
 
             <div className="flex flex-wrap justify-center gap-4 md:gap-5 items-center text-[10px] md:text-xs font-medium text-gray-500">
-              <Link href="/politica-privacidad" className="hover:text-white transition-colors">Privacidad</Link>
+              <Link href="/politica-privacidad" className="hover:text-white transition-colors">Política de Datos</Link>
               <span className="w-1 h-1 rounded-full bg-gray-700"></span>
               <Link href="/terminos-condiciones" className="hover:text-white transition-colors">Términos</Link>
+              <span className="w-1 h-1 rounded-full bg-gray-700"></span>
+              <Link href="/pqr" className="hover:text-white transition-colors">PQRSF</Link>
               
               {/* Auth Button Pill */}
               <Link href={authStatus === 'authenticated' ? "/dashboard" : "/login"} className="ml-2">
