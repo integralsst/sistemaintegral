@@ -6,6 +6,7 @@ import PortfolioShowcase from "../components/main/PortfolioShowcase";
 import ProcessSteps from "../components/main/ProcessSteps";
 import PainPoints from "../components/main/PainPoints";
 import InstitutionalBanners from "../components/main/InstitutionalBanners";
+import TrabajaConNosotros from "../components/main/TrabajaConNosotros";
 import FaqSection from "../components/main/FaqSection";
 import BlogCarousel from "../components/main/BlogCarousel";
 
@@ -27,6 +28,9 @@ export default function Home() {
 
       {/* Banners institucionales y alianza */}
       <InstitutionalBanners />
+
+      {/* Convocatoria de talento */}
+      <TrabajaConNosotros />
       
       {/* Resolución de objeciones */}
       <FaqSection />

@@ -33,6 +33,7 @@ const companyLinks = [
   { label: 'Inicio', href: '/', external: false },
   { label: 'Nosotros', href: '/#nosotros', external: false },
   { label: 'Blog Técnico', href: '/blog', external: false },
+  { label: 'Trabaja con nosotros', href: '/trabaja-con-nosotros', external: false },
   { label: 'Contacto', href: 'https://wa.link/l2whb7', external: true }
 ];
 
