@@ -29,6 +29,14 @@ const VIDEOS: VideoItem[] = [
       "Intervenimos el almacenamiento seguro de sustancias, matrices de compatibilidad química y protocolos de protección personal frente a exposición.",
     pillars: ["Sustancias", "Exposición", "Protección"],
   },
+  {
+    id: "peligros-biologicos",
+    src: "/videos/peligros-biologicos.mp4",
+    title: "Prevención de Peligros Biológicos",
+    description:
+      "Implementamos protocolos de bioseguridad, higiene de manos y control de exposición frente a agentes biológicos en entornos asistenciales e industriales.",
+    pillars: ["Virus", "Bacterias", "Higiene"],
+  },
 ];
 
 const APPLE_EASE = [0.16, 1, 0.3, 1] as const;
@@ -148,7 +156,7 @@ function AutoplayVideoCard({ video, index }: { video: VideoItem; index: number }
           ))}
         </div>
 
-        <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1d1d1f] leading-snug">
+        <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f] leading-snug">
           {video.title}
         </h3>
 
@@ -187,8 +195,8 @@ export default function VideoShowcase() {
           </p>
         </motion.div>
 
-        {/* Grid de 2 videos cinematográficos */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-10">
+        {/* Grid de 3 videos cinematográficos */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {VIDEOS.map((video, index) => (
             <AutoplayVideoCard key={video.id} video={video} index={index} />
           ))}
