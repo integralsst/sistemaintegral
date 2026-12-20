@@ -321,7 +321,7 @@ export default function TalentoLanding() {
                       className="mt-1 size-4 shrink-0 accent-[#285bff]"
                     />
                     <span className="text-xs leading-6 text-[#666a76]">
-                      <strong>Autorización obligatoria. Autorizo el tratamiento de mis datos personales</strong>, incluidos los contenidos en mi hoja de vida, por SIS para gestionar mi postulación, contactarme y evaluar posibles oportunidades profesionales. Puedo solicitar acceso, actualización, rectificación o supresión de mis datos escribiendo a <a className="font-semibold text-[#2455d5] underline underline-offset-2" href="mailto:contacto@sisriesgos.com">contacto@sisriesgos.com</a>. *
+                      <strong>Autorización obligatoria. Autorizo el tratamiento de mis datos personales</strong>, incluidos los contenidos en mi hoja de vida, por SIS para gestionar mi postulación, contactarme y evaluar posibles oportunidades profesionales. Puedo solicitar acceso, actualización, rectificación o supresión de mis datos escribiendo a <a className="font-semibold text-[#2455d5] underline underline-offset-2" href="mailto:contacto@sisriesgoslaborales.com">contacto@sisriesgoslaborales.com</a>. *
                     </span>
                   </label>
 
@@ -356,7 +356,7 @@ export default function TalentoLanding() {
                 <p className="border-t border-[#e0e1e4] pt-6 text-xs leading-6 text-[#777984]">
                   SIS · Sistema Integral en Riesgos Laborales
                   <span className="block">
-                    <a href="mailto:contacto@sisriesgos.com" className="transition-colors hover:text-[#285bff]">contacto@sisriesgos.com</a>
+                    <a href="mailto:contacto@sisriesgoslaborales.com" className="transition-colors hover:text-[#285bff]">contacto@sisriesgoslaborales.com</a>
                   </span>
                 </p>
               </div>
@@ -382,8 +382,8 @@ export default function TalentoLanding() {
       <footer className="border-t border-[#e5e5e7] px-5 py-7 sm:px-8 lg:hidden">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-center text-xs text-[#777984] sm:flex-row sm:text-left">
           <p>SIS · Sistema Integral en Riesgos Laborales</p>
-          <a href="mailto:contacto@sisriesgos.com" className="transition-colors hover:text-[#285bff]">
-            contacto@sisriesgos.com
+          <a href="mailto:contacto@sisriesgoslaborales.com" className="transition-colors hover:text-[#285bff]">
+            contacto@sisriesgoslaborales.com
           </a>
         </div>
       </footer>
