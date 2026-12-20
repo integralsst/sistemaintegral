@@ -191,10 +191,15 @@ export default function DisruptiveFaq() {
               </div>
             </div>
             
-            <button className="w-full md:w-auto flex items-center justify-center gap-3 bg-white text-gray-900 font-bold text-base px-8 py-4 rounded-full hover:bg-gray-100 transition-colors transform-gpu active:scale-95">
+            <a
+              href="https://wa.link/l2whb7"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full md:w-auto flex items-center justify-center gap-3 bg-white text-gray-900 font-bold text-base px-8 py-4 rounded-full hover:bg-gray-100 transition-colors transform-gpu active:scale-95"
+            >
               Hablar con un experto
               <ArrowRight className="w-5 h-5" />
-            </button>
+            </a>
           </div>
         </motion.div>
       </div>
