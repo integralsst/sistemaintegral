@@ -33,9 +33,9 @@ export default function DashboardLayout({
   ];
 
   const mockUser = {
-    name: "Administrador",
-    email: "admin@sisriesgos.com",
-    initial: "A",
+    name: "Gerencia SIS",
+    email: "gerencia@sisriesgoslaborales.com",
+    initial: "G",
   };
 
   const handleSignOut = async () => {
