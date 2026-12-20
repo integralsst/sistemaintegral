@@ -1,6 +1,6 @@
 export const SIS_LEGAL = {
   razonSocial: "SIS SISTEMA INTEGRAL EN RIESGOS LABORALES S.A.S.",
-  nombreComercial: "SIS Sistema Integral",
+  nombreComercial: "SIS Sistema Integral en Riesgos Laborales",
   nit: "900.763.903-4",
   portalWeb: "www.sisriesgoslaborales.com",
   portalUrl: "https://www.sisriesgoslaborales.com",
