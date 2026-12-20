@@ -27,9 +27,9 @@ const Reveal = ({ children, delay = 0 }: { children: React.ReactNode, delay?: nu
   return (
     <motion.div
       ref={ref}
-      initial={{ y: 40, opacity: 0, filter: "blur(10px)" }}
-      animate={isInView ? { y: 0, opacity: 1, filter: "blur(0px)" } : {}}
-      transition={{ type: "spring", damping: 20, stiffness: 100, delay }}
+      initial={{ y: 28, opacity: 0 }}
+      animate={isInView ? { y: 0, opacity: 1 } : {}}
+      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay }}
     >
       {children}
     </motion.div>
@@ -199,7 +199,7 @@ export default function DetalleServicioLayout({ data }: LayoutProps) {
             <div className="sticky top-32 space-y-6">
               
               <Reveal delay={0.3}>
-                <div className="bg-[#0a0a0a] rounded-[2.5rem] p-8 md:p-10 shadow-[0_30px_60px_rgba(0,0,0,0.3)] border border-gray-800 text-white">
+                <div className="bg-[#0a0a0a] rounded-[2.5rem] p-8 md:p-10 shadow-[0_24px_48px_-16px_rgba(15,23,42,0.28)] border border-gray-800 text-white">
                   
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-gray-300 text-xs font-bold tracking-widest uppercase mb-6">
                     <span className="relative flex h-2 w-2">
