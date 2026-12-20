@@ -27,20 +27,19 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SIS | Sistema Integral en Riesgos Laborales",
     description: "Cumplimiento Legal. Sin Complicaciones.",
-    url: "https://tudominio.com", 
+    url: "https://www.sisriesgoslaborales.com",
     siteName: "SIS Riesgos Laborales",
     locale: "es_CO",
     type: "website",
   },
   icons: {
     icon: [
-      { url: '/favicon.png', type: 'image/png' }
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon.png", type: "image/png", sizes: "64x64" },
     ],
-    shortcut: ['/favicon.png'],
-    apple: [
-      { url: '/favicon.png', type: 'image/png' }
-    ],
-  }
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({
