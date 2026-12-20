@@ -14,14 +14,6 @@ interface VideoItem {
 
 const VIDEOS: VideoItem[] = [
   {
-    id: "habitos-seguros",
-    src: "/videos/habitos-seguros.mp4",
-    title: "Hábitos Seguros en Operación",
-    description:
-      "Fortalecemos la cultura preventiva en campo mediante inspección preoperacional, reporte oportuno de condiciones inseguras y orden en cada puesto de trabajo.",
-    pillars: ["Inspección", "Reporte", "Orden"],
-  },
-  {
     id: "peligros-quimicos",
     src: "/videos/peligros-quimicos.mp4",
     title: "Control Técnico de Peligros Químicos",
@@ -195,8 +187,8 @@ export default function VideoShowcase() {
           </p>
         </motion.div>
 
-        {/* Grid de 3 videos cinematográficos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Grid de 2 videos cinematográficos */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {VIDEOS.map((video, index) => (
             <AutoplayVideoCard key={video.id} video={video} index={index} />
           ))}
