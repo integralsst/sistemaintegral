@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent, Variants } from "framer-motion";
 
@@ -35,9 +34,6 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isServicesHovered, setIsServicesHovered] = useState(false);
   
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-  
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -65,31 +61,17 @@ export default function Navbar() {
     }
   }, [isMobileMenuOpen]);
 
-  const isTransparentMode = false && isHome && !isScrolled;
+  const navBgClass = isScrolled
+    ? "bg-[#080a9c]/98 backdrop-blur-3xl border-white/15 shadow-[0_14px_38px_rgba(8,10,156,0.28)]"
+    : "bg-[#080a9c]/95 backdrop-blur-2xl border-white/15 shadow-[0_10px_30px_rgba(8,10,156,0.18)]";
 
-  const navBgClass = isTransparentMode 
-    ? "bg-white/5 border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.2)]" 
-    : "bg-white/95 backdrop-blur-3xl border-gray-200/50 shadow-sm";
-    
-  const textClass = isTransparentMode 
-    ? "text-white/80 hover:text-white" 
-    : "text-gray-700 hover:text-black";
-    
-  const hoverBgClass = isTransparentMode 
-    ? "hover:bg-white/10" 
-    : "hover:bg-gray-100";
-    
-  const iconClass = isTransparentMode 
-    ? "text-white/60 hover:text-white" 
-    : "text-gray-500 hover:text-blue-600";
-    
-  const dropdownBgClass = isTransparentMode
-    ? "bg-[#0a0a0a]/98 border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
-    : "bg-white/98 border-gray-100 shadow-[0_20px_50px_rgba(0,0,0,0.1)]";
-
-  const dropdownItemClass = isTransparentMode
-    ? "text-gray-300 hover:text-white hover:bg-white/10"
-    : "text-gray-600 hover:text-blue-600 hover:bg-gray-50";
+  const textClass = "text-white/90 hover:text-white";
+  const hoverBgClass = "hover:bg-white/12";
+  const iconClass = "text-white/80 hover:text-white";
+  const dropdownBgClass =
+    "bg-white/98 border-gray-100 shadow-[0_20px_50px_rgba(8,10,156,0.16)]";
+  const dropdownItemClass =
+    "text-gray-700 hover:text-[#080a9c] hover:bg-blue-50/70";
 
   const mobileMenuVariants: Variants = {
     closed: { opacity: 0, transition: { staggerChildren: 0.05, staggerDirection: -1 } },
@@ -117,7 +99,7 @@ export default function Navbar() {
               alt="Logo SIS" 
               width={120} 
               height={40} 
-              className={`w-auto h-8 object-contain transition-all duration-500 group-hover:scale-105 ${!isTransparentMode ? 'brightness-0' : ''}`} 
+              className="w-auto h-8 object-contain brightness-0 invert transition-all duration-500 group-hover:scale-105" 
               priority
             />
           </Link>
@@ -164,13 +146,13 @@ export default function Navbar() {
               BLOG
             </Link>
 
-            <a href="https://wa.link/l2whb7" target="_blank" rel="noopener noreferrer" className={`px-5 py-2 rounded-full text-sm font-semibold text-[var(--color-sis-light)] transition-all duration-300 tracking-wide ml-2 ${isTransparentMode ? 'hover:bg-[var(--color-sis-light)]/20' : 'hover:bg-blue-50'}`}>
+            <a href="https://wa.link/l2whb7" target="_blank" rel="noopener noreferrer" className="px-5 py-2 rounded-full text-sm font-bold bg-[#2ab7f6] text-[#05072b] hover:bg-white transition-all duration-300 tracking-wide ml-2 shadow-sm">
               CONTÁCTENOS
             </a>
           </div>
 
           <div className="flex items-center gap-4 relative z-50">
-            <div className={`hidden md:flex items-center gap-3 border-r pr-4 transition-colors duration-500 ${isTransparentMode ? 'border-white/10' : 'border-gray-200'}`}>
+            <div className="hidden md:flex items-center gap-3 border-r border-white/15 pr-4 transition-colors duration-500">
               <a href="https://www.instagram.com/sis_sgsst/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={`p-2 bg-transparent rounded-full transition-all duration-300 ${iconClass} ${hoverBgClass}`}>
                 <Instagram className="w-5 h-5" />
               </a>
@@ -181,7 +163,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`md:hidden p-2 rounded-full transition-all duration-500 ${isTransparentMode ? 'text-white bg-white/10 hover:bg-white/20' : 'text-gray-900 bg-gray-100 hover:bg-gray-200'}`}
+              className="md:hidden p-2 rounded-full transition-all duration-500 text-white bg-white/10 hover:bg-white/20"
             >
               <AnimatePresence mode="wait">
                 <motion.div
