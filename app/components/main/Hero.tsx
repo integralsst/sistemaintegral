@@ -23,7 +23,6 @@ const slides: Slide[] = [
   { id: 9, image: "/images/portafolio/seguridad-industrial.jpg", label: "Seguridad Industrial" },
   { id: 10, image: "/images/Banner4.png", label: "Gestión Especializada" },
   { id: 11, image: "/images/portafolio/ludicas-pesv.jpg", label: "Actividades Lúdicas" },
-  { id: 12, image: "/images/portafolio/capacitacion-juridica.jpg", label: "Formación Corporativa" },
 ];
 
 const EASE = [0.16, 1, 0.3, 1] as const;
