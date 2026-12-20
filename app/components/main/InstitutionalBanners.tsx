@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export default function InstitutionalBanners() {
   return (
-    <section className="w-full bg-[#F5F5F7] py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+    <section className="w-full bg-[#F5F5F7] py-16 md:py-24 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="mx-auto max-w-7xl space-y-6">
         {/* Fila superior: 2 banners institucionales */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -64,14 +64,14 @@ export default function InstitutionalBanners() {
               sizes="(max-width: 1024px) 100vw, 60vw"
             />
           </div>
-          <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 space-y-4">
-            <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#080a9c]">
-              Alianza Técnica y Comercial
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-950">
-              Construyamos juntos entornos laborales seguros.
+          <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 space-y-5">
+            <h3 className="text-3xl sm:text-4xl font-black tracking-tighter leading-[1.04] text-[#1d1d1f]">
+              Alianza Técnica.
+              <span className="block bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500">
+                Entornos Seguros.
+              </span>
             </h3>
-            <p className="text-sm text-gray-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#86868b] leading-relaxed">
               Acompañamos a ARL y empresas en Colombia con rigor técnico, innovación en campo y
               resultados medibles en SG-SST y PESV.
             </p>
@@ -80,7 +80,7 @@ export default function InstitutionalBanners() {
                 href="https://wa.link/l2whb7"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0B] hover:bg-[#080a9c] text-white px-6 py-3.5 text-sm font-semibold transition-colors shadow-md"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 hover:opacity-95 text-white px-6 py-3.5 text-sm font-semibold transition-opacity shadow-[0_10px_25px_rgba(37,99,235,0.25)]"
               >
                 Hablar con un especialista
                 <ArrowUpRight className="h-4 w-4" />

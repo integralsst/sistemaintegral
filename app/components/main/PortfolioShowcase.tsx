@@ -236,15 +236,15 @@ export default function PortfolioShowcase() {
       : BANNERS.filter((item) => item.category === activeCategory);
 
   return (
-    <section className="w-full bg-white py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-t border-gray-100">
+    <section className="w-full bg-white py-24 md:py-32 px-4 sm:px-6 lg:px-8 border-t border-gray-100 font-sans">
       <div className="mx-auto max-w-7xl">
         {/* Encabezado limpio estilo Apple */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 md:mb-16">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.06] text-[#1d1d1f]">
-              Experiencias reales que{" "}
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500">
-                transforman la prevención.
+          <div className="max-w-3xl">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-[1.02] text-[#1d1d1f]">
+              Experiencias reales.
+              <span className="block bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500">
+                Prevención en Acción.
               </span>
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#86868b] leading-relaxed">
@@ -366,7 +366,7 @@ export default function PortfolioShowcase() {
 
               <div className="p-6 sm:p-9 space-y-6">
                 <div>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1d1d1f]">
+                  <h3 className="text-2xl sm:text-3xl font-black tracking-tighter leading-[1.08] text-[#1d1d1f]">
                     {selected.title}
                   </h3>
                   <p className="mt-3 text-sm sm:text-base text-[#515154] leading-relaxed">

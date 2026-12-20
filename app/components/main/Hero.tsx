@@ -72,7 +72,7 @@ export default function Hero() {
             transition={{ duration: 0.7, ease: EASE }}
             className="lg:col-span-6 flex flex-col items-center text-center lg:items-start lg:text-left"
           >
-            <h1 className="text-[#1d1d1f] text-[2.6rem] sm:text-5xl md:text-[3.75rem] xl:text-[4.25rem] font-extrabold leading-[1.04] tracking-tight mb-5">
+            <h1 className="text-[#1d1d1f] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.02] tracking-tighter mb-6">
               Cumplimiento SST.
               <span className="block bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500">
                 Hecho Simple.
