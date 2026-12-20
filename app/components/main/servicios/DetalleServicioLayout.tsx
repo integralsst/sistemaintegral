@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useInView, Variants } from 'framer-motion';
 import { 
   ArrowLeft, CheckCircle2, ChevronRight, CalendarCheck, 
   MessageCircle, FileText, ShieldCheck, TrendingUp, Zap,
-  Download, ExternalLink, X
+  Download, ExternalLink, X, Pause, Play, Volume2, VolumeX
 } from 'lucide-react';
 import { ServiceCategory } from '@/app/lib/data/services';
 
@@ -38,6 +38,27 @@ const Reveal = ({ children, delay = 0 }: { children: React.ReactNode, delay?: nu
 
 export default function DetalleServicioLayout({ data }: LayoutProps) {
   const [brochureOpen, setBrochureOpen] = useState(false);
+  const bannerVideoRef = useRef<HTMLVideoElement>(null);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
+  const [isVideoMuted, setIsVideoMuted] = useState(true);
+
+  const toggleBannerPlay = () => {
+    const vid = bannerVideoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().then(() => setIsVideoPlaying(true)).catch(() => {});
+    } else {
+      vid.pause();
+      setIsVideoPlaying(false);
+    }
+  };
+
+  const toggleBannerMute = () => {
+    const vid = bannerVideoRef.current;
+    if (!vid) return;
+    vid.muted = !vid.muted;
+    setIsVideoMuted(vid.muted);
+  };
 
   useEffect(() => {
     if (!brochureOpen) return;
@@ -104,26 +125,62 @@ export default function DetalleServicioLayout({ data }: LayoutProps) {
           </Reveal>
         </div>
 
-        {/* CÁPSULA DE IMAGEN (Proporción 16:9 exacta para evitar recortes) */}
+        {/* CÁPSULA DE VIDEO O IMAGEN (Proporción 16:9 exacta para evitar recortes) */}
         <Reveal delay={0.2}>
-          <div className="w-full max-w-6xl mx-auto aspect-[16/9] bg-gray-100 rounded-[2rem] md:rounded-[2.75rem] relative overflow-hidden mb-24 shadow-[0_20px_60px_rgba(0,0,0,0.08)] border border-gray-200/60 group">
-            <motion.div 
-              initial={{ scale: 1.03 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0 w-full h-full"
-            >
-              <Image 
-                src={data.bannerImage} 
-                alt={data.title} 
-                fill 
-                className="object-cover object-center transition-transform duration-[1.5s] ease-out group-hover:scale-[1.02]"
-                quality={100}
-                sizes="(max-width: 1280px) 100vw, 1152px"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent pointer-events-none" />
-            </motion.div>
+          <div className="w-full max-w-6xl mx-auto aspect-[16/9] bg-[#0A0A0B] rounded-[2rem] md:rounded-[2.75rem] relative overflow-hidden mb-24 shadow-[0_20px_60px_rgba(0,0,0,0.08)] border border-gray-200/60 group">
+            {data.bannerVideo ? (
+              <>
+                <video
+                  ref={bannerVideoRef}
+                  src={data.bannerVideo}
+                  poster={data.bannerImage}
+                  autoPlay
+                  muted={isVideoMuted}
+                  loop
+                  playsInline
+                  preload="metadata"
+                  onClick={toggleBannerPlay}
+                  className="w-full h-full object-cover cursor-pointer"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 via-black/10 to-transparent" />
+                <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-10 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={toggleBannerMute}
+                    aria-label={isVideoMuted ? "Activar sonido" : "Silenciar"}
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-white hover:text-[#1d1d1f] transition-all cursor-pointer"
+                  >
+                    {isVideoMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleBannerPlay}
+                    aria-label={isVideoPlaying ? "Pausar video" : "Reproducir video"}
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-white hover:text-[#1d1d1f] transition-all cursor-pointer"
+                  >
+                    {isVideoPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <motion.div 
+                initial={{ scale: 1.03 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute inset-0 w-full h-full"
+              >
+                <Image 
+                  src={data.bannerImage} 
+                  alt={data.title} 
+                  fill 
+                  className="object-cover object-center transition-transform duration-[1.5s] ease-out group-hover:scale-[1.02]"
+                  quality={100}
+                  sizes="(max-width: 1280px) 100vw, 1152px"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent pointer-events-none" />
+              </motion.div>
+            )}
           </div>
         </Reveal>
 

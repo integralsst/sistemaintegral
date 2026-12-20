@@ -6,6 +6,7 @@ export interface ServiceCategory {
   description: string;
   items: string[];
   bannerImage: string;   // Nueva propiedad para el banner horizontal
+  bannerVideo?: string;  // Video opcional en reemplazo del banner horizontal
   verticalImage: string; // Nueva propiedad para la imagen lateral
 }
 
@@ -22,7 +23,8 @@ export const servicesData: Record<string, ServiceCategory> = {
       "Elaboración de matrices de peligros, valoración de riesgos y matrices de requisitos legales",
       "Formación y fortalecimiento de competencias para auditores internos"
     ],
-    bannerImage: "/images/portafolio/banner-lineas.jpg", 
+    bannerImage: "/images/portafolio/banner-lineas.jpg",
+    bannerVideo: "/videos/gestion-documental.mp4",
     verticalImage: "/images/portafolio/portafolio-hero.jpg"
   },
   "gestion-a-la-intervencion": {
