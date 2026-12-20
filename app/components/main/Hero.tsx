@@ -72,12 +72,14 @@ export default function Hero() {
             transition={{ duration: 0.7, ease: EASE }}
             className="lg:col-span-6 flex flex-col items-center text-center lg:items-start lg:text-left"
           >
-            <h1 className="text-[#0A0A0B] text-[2.6rem] sm:text-5xl md:text-[3.75rem] xl:text-[4.25rem] font-extrabold leading-[1.04] tracking-tight mb-5">
+            <h1 className="text-[#1d1d1f] text-[2.6rem] sm:text-5xl md:text-[3.75rem] xl:text-[4.25rem] font-extrabold leading-[1.04] tracking-tight mb-5">
               Cumplimiento SST.
-              <span className="block text-[#080a9c]">Hecho Simple.</span>
+              <span className="block bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500">
+                Hecho Simple.
+              </span>
             </h1>
 
-            <p className="text-gray-500 text-base sm:text-lg leading-relaxed max-w-lg mb-8">
+            <p className="text-[#86868b] text-base sm:text-lg leading-relaxed max-w-lg mb-8">
               Implementamos, auditamos y fortalecemos tu sistema de seguridad y salud en el trabajo
               con precisión técnica y sin reprocesos.
             </p>
@@ -87,7 +89,7 @@ export default function Hero() {
                 href="https://wa.link/l2whb7"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0A0A0B] hover:bg-[#080a9c] text-white font-semibold text-sm sm:text-[15px] px-7 py-3.5 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 hover:opacity-95 text-white font-semibold text-sm sm:text-[15px] px-7 py-3.5 shadow-[0_10px_28px_rgba(37,99,235,0.26)] transition-all"
               >
                 Solicitar Asesoría
                 <ArrowUpRight className="h-4 w-4" />
@@ -118,10 +120,10 @@ export default function Hero() {
               className="relative group"
             >
               {/* 4 esquinas arquitectónicas finas (visor técnico minimalista) */}
-              <span className="pointer-events-none absolute -top-2.5 -left-2.5 h-4 w-4 border-t-[1.5px] border-l-[1.5px] border-gray-300 group-hover:border-[#2ab7f6] rounded-tl-sm transition-colors duration-500" />
-              <span className="pointer-events-none absolute -top-2.5 -right-2.5 h-4 w-4 border-t-[1.5px] border-r-[1.5px] border-gray-300 group-hover:border-[#2ab7f6] rounded-tr-sm transition-colors duration-500" />
-              <span className="pointer-events-none absolute -bottom-2.5 -left-2.5 h-4 w-4 border-b-[1.5px] border-l-[1.5px] border-gray-300 group-hover:border-[#2ab7f6] rounded-bl-sm transition-colors duration-500" />
-              <span className="pointer-events-none absolute -bottom-2.5 -right-2.5 h-4 w-4 border-b-[1.5px] border-r-[1.5px] border-gray-300 group-hover:border-[#2ab7f6] rounded-br-sm transition-colors duration-500" />
+              <span className="pointer-events-none absolute -top-2.5 -left-2.5 h-4 w-4 border-t-[1.5px] border-l-[1.5px] border-gray-300 group-hover:border-blue-500 rounded-tl-sm transition-colors duration-500" />
+              <span className="pointer-events-none absolute -top-2.5 -right-2.5 h-4 w-4 border-t-[1.5px] border-r-[1.5px] border-gray-300 group-hover:border-cyan-500 rounded-tr-sm transition-colors duration-500" />
+              <span className="pointer-events-none absolute -bottom-2.5 -left-2.5 h-4 w-4 border-b-[1.5px] border-l-[1.5px] border-gray-300 group-hover:border-blue-600 rounded-bl-sm transition-colors duration-500" />
+              <span className="pointer-events-none absolute -bottom-2.5 -right-2.5 h-4 w-4 border-b-[1.5px] border-r-[1.5px] border-gray-300 group-hover:border-cyan-500 rounded-br-sm transition-colors duration-500" />
 
               <motion.div
                 style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
@@ -178,7 +180,7 @@ export default function Hero() {
                   aria-label={slide.label}
                   className={`relative w-28 h-16 sm:w-36 sm:h-20 shrink-0 rounded-xl overflow-hidden border transition-all cursor-pointer ${
                     isSelected
-                      ? "border-[#080a9c] ring-2 ring-[#080a9c]/20 opacity-100"
+                      ? "border-blue-600 ring-2 ring-blue-500/25 opacity-100"
                       : "border-gray-200/80 opacity-75 hover:opacity-100"
                   }`}
                 >

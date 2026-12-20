@@ -62,16 +62,16 @@ export default function Navbar() {
   }, [isMobileMenuOpen]);
 
   const navBgClass = isScrolled
-    ? "bg-[#080a9c]/98 backdrop-blur-3xl border-white/15 shadow-[0_14px_38px_rgba(8,10,156,0.28)]"
-    : "bg-[#080a9c]/95 backdrop-blur-2xl border-white/15 shadow-[0_10px_30px_rgba(8,10,156,0.18)]";
+    ? "bg-gradient-to-r from-blue-600/98 via-blue-500/98 to-cyan-500/98 backdrop-blur-3xl border-white/20 shadow-[0_14px_38px_rgba(37,99,235,0.3)]"
+    : "bg-gradient-to-r from-blue-600/95 via-blue-500/95 to-cyan-500/95 backdrop-blur-2xl border-white/20 shadow-[0_10px_30px_rgba(37,99,235,0.22)]";
 
   const textClass = "text-white/90 hover:text-white";
-  const hoverBgClass = "hover:bg-white/12";
-  const iconClass = "text-white/80 hover:text-white";
+  const hoverBgClass = "hover:bg-white/15";
+  const iconClass = "text-white/85 hover:text-white";
   const dropdownBgClass =
-    "bg-white/98 border-gray-100 shadow-[0_20px_50px_rgba(8,10,156,0.16)]";
+    "bg-white/98 border-gray-100 shadow-[0_20px_50px_rgba(37,99,235,0.16)]";
   const dropdownItemClass =
-    "text-gray-700 hover:text-[#080a9c] hover:bg-blue-50/70";
+    "text-gray-700 hover:text-blue-600 hover:bg-blue-50/70";
 
   const mobileMenuVariants: Variants = {
     closed: { opacity: 0, transition: { staggerChildren: 0.05, staggerDirection: -1 } },
@@ -146,7 +146,7 @@ export default function Navbar() {
               BLOG
             </Link>
 
-            <a href="https://wa.link/l2whb7" target="_blank" rel="noopener noreferrer" className="px-5 py-2 rounded-full text-sm font-bold bg-[#2ab7f6] text-[#05072b] hover:bg-white transition-all duration-300 tracking-wide ml-2 shadow-sm">
+            <a href="https://wa.link/l2whb7" target="_blank" rel="noopener noreferrer" className="px-5 py-2 rounded-full text-sm font-bold bg-white text-blue-600 hover:bg-blue-50 transition-all duration-300 tracking-wide ml-2 shadow-sm">
               CONTÁCTENOS
             </a>
           </div>
