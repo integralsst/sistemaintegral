@@ -9,16 +9,17 @@ export async function GET(request: Request) {
     const denied = await authorizeAdmin();
     if (denied) return denied;
     const params = new URL(request.url).searchParams;
-    const allowed = ["q", "estado", "ciudad", "page", "pageSize"];
+    const allowed = ["q", "estado", "ciudad", "vacanteId", "page", "pageSize"];
     if ([...params.keys()].some(key => !allowed.includes(key) || params.getAll(key).length !== 1)) {
       return json({ error: "Filtros inválidos." }, 400);
     }
     const q = (params.get("q") ?? "").trim();
     const ciudad = (params.get("ciudad") ?? "").trim();
     const estado = params.get("estado") ?? "";
+    const vacanteId = (params.get("vacanteId") ?? "").trim();
     const pageValue = params.get("page") ?? "1";
     const sizeValue = params.get("pageSize") ?? "20";
-    if (q.length > 120 || ciudad.length > 120 || /[\x00-\x1f]/.test(q + ciudad) ||
+    if (q.length > 120 || ciudad.length > 120 || vacanteId.length > 60 || /[\x00-\x1f]/.test(q + ciudad + vacanteId) ||
       (estado && !["RECIBIDA", "EN_REVISION", "DESCARTADA"].includes(estado)) ||
       !/^[1-9]\d{0,5}$/.test(pageValue) || !/^(10|20|50)$/.test(sizeValue)) {
       return json({ error: "Revisa los filtros y la paginación." }, 400);
@@ -28,6 +29,7 @@ export async function GET(request: Request) {
     const filters: Prisma.PostulacionTalentoWhereInput = {
       ...(estado ? { estado: estado as EstadoPostulacion } : {}),
       ...(ciudad ? { ciudad } : {}),
+      ...(vacanteId ? { vacanteId } : {}),
       ...(q ? { OR: ["nombreCompleto", "correo", "profesion"].map(field => ({ [field]: { contains: q } })) } : {}),
     };
     const where = { AND: [confirmedWhere, filters] };

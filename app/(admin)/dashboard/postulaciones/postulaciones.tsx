@@ -7,6 +7,8 @@ type Status = "RECIBIDA" | "EN_REVISION" | "DESCARTADA";
 type Candidate = {
   id: string; nombreCompleto: string; correo: string; ciudad: string;
   profesion: string; estado: Status; creadoEn: string;
+  vacanteId: string | null;
+  vacante: { id: string; titulo: string; ciudad: string } | null;
 };
 type Detail = Candidate & {
   telefono: string; aniosExperiencia: number; mensaje: string | null;
@@ -147,6 +149,7 @@ function CandidateDetail({ id, close, updated }: { id: string; close: () => void
         <div><Badge status={item.estado} /><h3 className="mt-4 break-words text-2xl font-semibold tracking-tight">{item.nombreCompleto}</h3><p className="mt-2 break-words text-gray-500">{item.profesion}</p></div>
         <dl className="grid gap-5 rounded-2xl bg-white p-5 text-sm sm:grid-cols-2">
           {([
+            ["Cargo / Vacante", item.vacante ? `${item.vacante.titulo} (${item.vacante.ciudad})` : "Postulación general · Banco de talento"],
             ["Correo electrónico", <a key="email" className="text-blue-600" href={`mailto:${item.correo}`}>{item.correo}</a>],
             ["Teléfono / WhatsApp", <a key="phone" className="text-blue-600" href={`https://wa.me/${(() => { const digits = item.telefono.replace(/\D/g, ""); return digits.length === 10 ? `57${digits}` : digits; })()}`} target="_blank" rel="noopener noreferrer">{item.telefono}</a>],
             ["Ciudad", item.ciudad], ["Experiencia", `${item.aniosExperiencia} años`],
@@ -201,7 +204,16 @@ function Listing({ query, select, navigate }: { query: string; select: (id: stri
       {error ? <div className="space-y-4 p-5"><ErrorMessage message={error} /><button className={button} onClick={() => { setError(""); setAttempt(value => value + 1); }}>Reintentar</button></div> : !data ? <Loading /> : !data.items.length ?
         <div className="flex min-h-64 flex-col items-center justify-center px-5 py-10 text-center"><Users className="size-8 text-gray-400" /><h2 className="mt-4 font-semibold">{data.stats.total ? "No encontramos coincidencias" : "Aún no hay postulaciones confirmadas"}</h2><p className="mt-2 max-w-md text-sm leading-6 text-gray-500">{data.stats.total ? "Prueba con otro nombre, ciudad o estado." : "Aquí aparecerán las postulaciones cuando se confirme la recepción de su PDF."}</p></div> :
         <ul className="divide-y divide-gray-100">{data.items.map(item => <li key={item.id}><button onClick={() => select(item.id)} className="flex w-full flex-wrap items-center gap-4 px-5 py-5 text-left transition hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-blue-500 sm:flex-nowrap sm:px-6">
-          <div className="min-w-0 flex-1 basis-full sm:basis-auto"><p className="break-words font-semibold">{item.nombreCompleto}</p><p className="mt-1 break-words text-sm text-gray-500">{item.profesion} · {item.ciudad}</p><p className="mt-1 break-all text-xs text-gray-400">{item.correo}</p></div>
+          <div className="min-w-0 flex-1 basis-full sm:basis-auto">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="break-words font-semibold">{item.nombreCompleto}</p>
+              <span className="inline-flex rounded-full bg-gray-100 px-2.5 py-0.5 text-[11px] font-medium text-gray-600">
+                {item.vacante ? item.vacante.titulo : "Banco de talento"}
+              </span>
+            </div>
+            <p className="mt-1 break-words text-sm text-gray-500">{item.profesion} · {item.ciudad}</p>
+            <p className="mt-1 break-all text-xs text-gray-400">{item.correo}</p>
+          </div>
           <div className="shrink-0"><Badge status={item.estado} /><p className="mt-2 text-xs text-gray-400">{date(item.creadoEn)}</p></div><ArrowRight className="ml-auto size-4 shrink-0 text-gray-400" />
         </button></li>)}</ul>}
     </div>
@@ -215,11 +227,32 @@ function Listing({ query, select, navigate }: { query: string; select: (id: stri
 }
 
 export default function Postulaciones() {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(() => {
+    if (typeof window === "undefined") return "";
+    const vacanteId = new URLSearchParams(window.location.search).get("vacanteId");
+    return vacanteId ? new URLSearchParams({ vacanteId }).toString() : "";
+  });
   const [revision, setRevision] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
+  const activeVacanteFilter = new URLSearchParams(query).get("vacanteId");
+
   return <div className="pb-8 [font-family:inherit]">
-    <header className="mb-7"><h1 className="text-3xl font-semibold tracking-tight">Postulaciones</h1><p className="mt-2 text-sm leading-6 text-gray-500">Revisa los perfiles y las hojas de vida recibidas en Talento SIS.</p></header>
+    <header className="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 className="text-3xl font-semibold tracking-tight">Postulaciones</h1>
+        <p className="mt-2 text-sm leading-6 text-gray-500">Revisa los perfiles y las hojas de vida recibidas en Vacantes y Talento SIS.</p>
+      </div>
+      {activeVacanteFilter && (
+        <button
+          type="button"
+          onClick={() => setQuery("")}
+          className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer"
+        >
+          Filtrado por vacante · Ver todas
+          <X className="size-3.5" />
+        </button>
+      )}
+    </header>
     <Listing key={`${query}:${revision}`} query={query} select={setSelected} navigate={params => setQuery(params.toString())} />
     {selected && <CandidateDetail key={selected} id={selected} close={() => setSelected(null)} updated={() => setRevision(value => value + 1)} />}
   </div>;

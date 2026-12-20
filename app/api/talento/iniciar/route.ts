@@ -44,6 +44,21 @@ export async function POST(request: Request) {
       }
     }
 
+    let resolvedVacanteId: string | null = null;
+    if (data.vacanteId) {
+      const vacante = await prisma.vacante.findFirst({
+        where: { id: data.vacanteId, activa: true },
+        select: { id: true },
+      });
+      if (!vacante) {
+        return NextResponse.json(
+          { error: "La vacante seleccionada ya no se encuentra disponible." },
+          { status: 400 }
+        );
+      }
+      resolvedVacanteId = vacante.id;
+    }
+
     const id = randomUUID();
     const publicId = `talento-sis/${id}.pdf`;
     const token = newToken();
@@ -82,6 +97,7 @@ export async function POST(request: Request) {
         utmCampaign: data.utmCampaign,
         utmContent: data.utmContent,
         ipHash,
+        vacanteId: resolvedVacanteId,
       },
       select: { id: true },
     });

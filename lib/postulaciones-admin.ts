@@ -61,6 +61,8 @@ export const confirmedWhere: Prisma.PostulacionTalentoWhereInput = {
 export const summarySelect = {
   id: true, nombreCompleto: true, correo: true, ciudad: true,
   profesion: true, estado: true, creadoEn: true,
+  vacanteId: true,
+  vacante: { select: { id: true, titulo: true, ciudad: true } },
 } satisfies Prisma.PostulacionTalentoSelect;
 
 export const detailSelect = {

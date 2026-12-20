@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   FileText,
+  Briefcase,
   Users,
   Inbox,
   LogOut,
@@ -28,6 +29,7 @@ export default function DashboardLayout({
   const menuItems = [
     { name: "Resumen", href: "/dashboard", icon: LayoutDashboard },
     { name: "Artículos", href: "/dashboard/posts", icon: FileText },
+    { name: "Vacantes", href: "/dashboard/vacantes", icon: Briefcase },
     { name: "Postulaciones", href: "/dashboard/postulaciones", icon: Users },
     { name: "PQRSF", href: "/dashboard/pqrsf", icon: Inbox },
   ];

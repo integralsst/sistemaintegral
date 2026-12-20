@@ -72,6 +72,7 @@ export function parseCandidate(body: unknown) {
   const utmMedium = value("utmMedium", 120);
   const utmCampaign = value("utmCampaign", 150);
   const utmContent = value("utmContent", 150);
+  const vacanteId = value("vacanteId", 60);
 
   if (
     fullName.length < 4 || fullName.length > 120 ||
@@ -94,6 +95,7 @@ export function parseCandidate(body: unknown) {
     utmMedium: utmMedium || null,
     utmCampaign: utmCampaign || null,
     utmContent: utmContent || null,
+    vacanteId: vacanteId || null,
   };
 }
 

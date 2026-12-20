@@ -76,12 +76,34 @@ model PostulacionTalento {
   utmCampaign        String?              @db.VarChar(150)
   utmContent         String?              @db.VarChar(150)
   ipHash             String?              @db.Char(64)
+  vacanteId          String?
+  vacante            Vacante?             @relation(fields: [vacanteId], references: [id], onDelete: SetNull)
   creadoEn           DateTime             @default(now())
   actualizadoEn      DateTime             @updatedAt
 
   @@index([estado, creadoEn])
   @@index([correo, creadoEn])
   @@index([ipHash, creadoEn])
+  @@index([vacanteId, creadoEn])
+}
+
+model Vacante {
+  id            String               @id @default(cuid())
+  titulo        String               @db.VarChar(140)
+  area          String               @db.VarChar(100)
+  ciudad        String               @db.VarChar(100)
+  modalidad     ModalidadPostulacion @default(PRESENCIAL)
+  tipoContrato  String               @default("Término fijo") @db.VarChar(80)
+  salario       String?              @db.VarChar(80)
+  descripcion   String               @db.Text
+  requisitos    String               @db.Text
+  activa        Boolean              @default(true)
+  creadoEn      DateTime             @default(now())
+  actualizadoEn DateTime             @updatedAt
+  postulaciones PostulacionTalento[]
+
+  @@index([activa, creadoEn])
+  @@index([ciudad, activa])
 }
 
 enum TipoDocumentoPqrsf {
