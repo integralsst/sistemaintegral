@@ -144,22 +144,19 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative w-full bg-white pt-24 pb-8 sm:pt-28 sm:pb-12 md:pt-30 px-3 sm:px-6 lg:px-8 font-sans">
-      <div className="mx-auto max-w-[1440px]">
-        {/* Billboard Cinematográfico Light Mode con altura fija estricta (CLS = 0) */}
-        <div
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          className="relative w-full h-[610px] sm:h-[640px] lg:h-[680px] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-[#F8FAFC] border border-slate-200/80 shadow-[0_24px_70px_-20px_rgba(15,23,42,0.12)] flex flex-col justify-between"
-        >
-          {/* Fondo con crossfade superpuesto */}
-          <AnimatePresence initial={false}>
-            <SlideBackground key={active.id} slide={active} />
-          </AnimatePresence>
+    <section
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="relative w-full h-[100svh] min-h-[660px] max-h-[1080px] overflow-hidden bg-white font-sans flex flex-col justify-between pt-24 sm:pt-28"
+    >
+      {/* Fondo full-bleed 100svh con crossfade superpuesto */}
+      <AnimatePresence initial={false}>
+        <SlideBackground key={active.id} slide={active} />
+      </AnimatePresence>
 
-          {/* Escenario de texto con altura fija (cero brincos entre slides) */}
-          <div className="relative z-10 flex-1 flex items-center px-6 sm:px-10 md:px-14 lg:px-16 pt-8 sm:pt-10 pb-4">
-            <div className="relative w-full max-w-2xl h-[300px] sm:h-[310px] lg:h-[330px]">
+      {/* Escenario de texto con altura fija (cero brincos entre slides) */}
+      <div className="relative z-10 flex-1 flex items-center w-full max-w-[1440px] mx-auto px-5 sm:px-10 md:px-14 lg:px-16">
+        <div className="relative w-full max-w-2xl h-[300px] sm:h-[320px] lg:h-[340px]">
               <AnimatePresence initial={false}>
                 <motion.div
                   key={active.id}
@@ -217,7 +214,7 @@ export default function Hero() {
           </div>
 
           {/* Carrusel inferior interactivo Light Mode */}
-          <div className="relative z-10 shrink-0 px-5 sm:px-10 md:px-14 lg:px-16 pb-5 sm:pb-7">
+          <div className="relative z-10 shrink-0 w-full max-w-[1440px] mx-auto px-5 sm:px-10 md:px-14 lg:px-16 pb-6 sm:pb-8 lg:pb-10">
             <div className="flex items-center justify-between mb-3">
               <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
                 Nuestros Servicios · Selecciona para ingresar
@@ -306,8 +303,6 @@ export default function Hero() {
               })}
             </div>
           </div>
-        </div>
-      </div>
     </section>
   );
 }
