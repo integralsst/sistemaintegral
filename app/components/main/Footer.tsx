@@ -220,6 +220,14 @@ export default function Footer() {
               <Link href="/terminos-condiciones" className="hover:text-white transition-colors">Términos</Link>
               <span className="w-1 h-1 rounded-full bg-gray-700"></span>
               <Link href="/pqr" className="hover:text-white transition-colors">PQRSF</Link>
+              <span className="w-1 h-1 rounded-full bg-gray-700"></span>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("sis:open-cookie-settings"))}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Cookies
+              </button>
               
               {/* Auth Button Pill */}
               <Link href={authStatus === 'authenticated' ? "/dashboard" : "/login"} className="ml-2">

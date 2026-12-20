@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 // Importamos Plus Jakarta Sans, la reina del diseño geométrico actual
 import { Plus_Jakarta_Sans } from "next/font/google"; 
 import "./globals.css";
+import CookieBanner from "./components/legal/CookieBanner";
 
 // Configuramos la nueva tipografía
 const jakarta = Plus_Jakarta_Sans({
@@ -52,6 +53,7 @@ export default function RootLayout({
       {/* Inyectamos la clase de Jakarta */}
       <body className={`antialiased bg-white ${jakarta.className}`}>
         {children}
+        <CookieBanner />
       </body>
     </html>
   );
