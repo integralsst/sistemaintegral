@@ -5,9 +5,10 @@ export interface ServiceCategory {
   title: string;
   description: string;
   items: string[];
-  bannerImage: string;   // Nueva propiedad para el banner horizontal
-  bannerVideo?: string;  // Video opcional en reemplazo del banner horizontal
-  verticalImage: string; // Nueva propiedad para la imagen lateral
+  bannerImage: string;       // Nueva propiedad para el banner horizontal
+  bannerVideo?: string;      // Video opcional en reemplazo del banner horizontal
+  showVideoShowcase?: boolean; // Muestra la galería de videos con autoplay
+  verticalImage: string;     // Nueva propiedad para la imagen lateral
 }
 
 export const servicesData: Record<string, ServiceCategory> = {
@@ -40,6 +41,8 @@ export const servicesData: Record<string, ServiceCategory> = {
       "Observaciones de comportamiento, evaluaciones teórico-prácticas a conductores e investigación de accidentes"
     ],
     bannerImage: "/images/portafolio/espacios-confinados.jpg",
+    bannerVideo: "/videos/habitos-seguros.mp4",
+    showVideoShowcase: true,
     verticalImage: "/images/portafolio/seguridad-industrial.jpg"
   },
   "gestion-a-emergencias": {

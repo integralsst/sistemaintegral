@@ -10,6 +10,7 @@ import {
   Download, ExternalLink, X, Pause, Play, Volume2, VolumeX
 } from 'lucide-react';
 import { ServiceCategory } from '@/app/lib/data/services';
+import VideoShowcase from '@/app/components/main/VideoShowcase';
 
 const BROCHURE_ID = '1sQNAGzCI7N0WNAt849kXcbq886XoGlhG';
 const BROCHURE_PREVIEW_URL = `https://docs.google.com/presentation/d/${BROCHURE_ID}/preview`;
@@ -322,6 +323,12 @@ export default function DetalleServicioLayout({ data }: LayoutProps) {
           
         </div>
       </div>
+
+      {data.showVideoShowcase && (
+        <div className="mt-24">
+          <VideoShowcase />
+        </div>
+      )}
 
       {/* MODAL VISOR Y DESCARGA DE BROCHURE */}
       <AnimatePresence>

@@ -1,6 +1,5 @@
 import Hero from "../components/main/Hero";
 import Services from "../components/main/Services";
-import VideoShowcase from "../components/main/VideoShowcase";
 import PortfolioShowcase from "../components/main/PortfolioShowcase";
 import ProcessSteps from "../components/main/ProcessSteps";
 import PainPoints from "../components/main/PainPoints";
@@ -14,7 +13,6 @@ export default function Home() {
     <main className="w-full flex flex-col bg-white relative">
       <Hero />
       <Services />
-      <VideoShowcase />
       <PortfolioShowcase />
       <ProcessSteps />
       <PainPoints />
