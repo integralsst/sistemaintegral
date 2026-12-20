@@ -182,11 +182,15 @@ export default function Footer() {
                 <ul className="space-y-3">
                   <li className="flex items-start gap-2.5">
                     <MapPin size={14} className="text-gray-400 shrink-0 mt-0.5" />
-                    <span className="text-gray-400 text-xs md:text-sm font-medium leading-tight">Pereira, Colombia</span>
+                    <span className="text-gray-400 text-xs md:text-sm font-medium leading-tight">
+                      Cra. 23 # 79-09 Mz 25 Casa 16, Corales - Pereira
+                    </span>
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <Phone size={14} className="text-gray-400 shrink-0" />
-                    <span className="text-gray-400 text-xs md:text-sm font-medium">+57 (300) 000-0000</span>
+                  <li className="flex items-start gap-2.5">
+                    <Phone size={14} className="text-gray-400 shrink-0 mt-0.5" />
+                    <span className="text-gray-400 text-xs md:text-sm font-medium leading-tight">
+                      300 676 4050 · 310 347 7759
+                    </span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Mail size={14} className="text-gray-400 shrink-0" />
