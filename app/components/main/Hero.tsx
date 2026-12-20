@@ -13,9 +13,17 @@ interface Slide {
 
 const slides: Slide[] = [
   { id: 1, image: "/images/Banner1.png", label: "Gestión Documental" },
-  { id: 2, image: "/images/Banner2.png", label: "Intervención Operativa" },
-  { id: 3, image: "/images/Banner3.png", label: "Gestión a Emergencias" },
-  { id: 4, image: "/images/Banner4.png", label: "Gestión Especializada" },
+  { id: 2, image: "/images/portafolio/vr-simulacion.jpg", label: "Realidad Virtual & PESV" },
+  { id: 3, image: "/images/portafolio/emergencias-extintores.jpg", label: "Control de Incendios" },
+  { id: 4, image: "/images/Banner2.png", label: "Intervención Operativa" },
+  { id: 5, image: "/images/portafolio/brigada-rcp.jpg", label: "Brigadas y Primeros Auxilios" },
+  { id: 6, image: "/images/portafolio/riesgo-electrico.jpg", label: "Riesgo Eléctrico" },
+  { id: 7, image: "/images/Banner3.png", label: "Gestión a Emergencias" },
+  { id: 8, image: "/images/portafolio/espacio-cardioprotegido.jpg", label: "Espacio Cardioprotegido" },
+  { id: 9, image: "/images/portafolio/seguridad-industrial.jpg", label: "Seguridad Industrial" },
+  { id: 10, image: "/images/Banner4.png", label: "Gestión Especializada" },
+  { id: 11, image: "/images/portafolio/ludicas-pesv.jpg", label: "Actividades Lúdicas" },
+  { id: 12, image: "/images/portafolio/capacitacion-juridica.jpg", label: "Formación Corporativa" },
 ];
 
 const APPLE_EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];

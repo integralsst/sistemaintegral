@@ -33,7 +33,7 @@ html {
 }
 
 .animate-sis-marquee {
-  animation: sis-hero-marquee 28s linear infinite;
+  animation: sis-hero-marquee 52s linear infinite;
 }
 
 .animate-sis-marquee:hover {
