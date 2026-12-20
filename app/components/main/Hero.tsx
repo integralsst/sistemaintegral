@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 interface Slide {
@@ -30,7 +30,35 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function Hero() {
   const [activeSlide, setActiveSlide] = useState<Slide>(slides[0]);
+  const [sheenPos, setSheenPos] = useState({ x: 50, y: 50, active: false });
   const marqueeSlides = [...slides, ...slides];
+
+  // Inclinación 3D magnética muy sutil al mover el cursor
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [4, -4]), {
+    stiffness: 180,
+    damping: 22,
+  });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-4, 4]), {
+    stiffness: 180,
+    damping: 22,
+  });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    mouseX.set(px - 0.5);
+    mouseY.set(py - 0.5);
+    setSheenPos({ x: px * 100, y: py * 100, active: true });
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+    setSheenPos((prev) => ({ ...prev, active: false }));
+  };
 
   return (
     <section className="relative w-full min-h-[94svh] bg-white overflow-hidden font-sans flex flex-col justify-between pt-32 pb-8 md:pt-36 md:pb-10">
@@ -77,41 +105,57 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Derecha: Marco editorial único con halo y bisel minimalista */}
+          {/* Derecha: Imagen limpia con inclinación 3D sutil, reflejo de luz y esquinas arquitectónicas */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
-            className="lg:col-span-6 w-full"
+            className="lg:col-span-6 w-full [perspective:1200px]"
           >
-            <div className="relative group">
-              {/* Halo ambiental muy sutil detrás del marco */}
-              <div className="pointer-events-none absolute -inset-3 rounded-[2.6rem] bg-gradient-to-tr from-[#080a9c]/10 via-[#2ab7f6]/12 to-transparent blur-2xl opacity-80 transition-opacity duration-700 group-hover:opacity-100" />
+            <div
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
+              className="relative group"
+            >
+              {/* 4 esquinas arquitectónicas finas (visor técnico minimalista) */}
+              <span className="pointer-events-none absolute -top-2.5 -left-2.5 h-4 w-4 border-t-[1.5px] border-l-[1.5px] border-gray-300 group-hover:border-[#2ab7f6] rounded-tl-sm transition-colors duration-500" />
+              <span className="pointer-events-none absolute -top-2.5 -right-2.5 h-4 w-4 border-t-[1.5px] border-r-[1.5px] border-gray-300 group-hover:border-[#2ab7f6] rounded-tr-sm transition-colors duration-500" />
+              <span className="pointer-events-none absolute -bottom-2.5 -left-2.5 h-4 w-4 border-b-[1.5px] border-l-[1.5px] border-gray-300 group-hover:border-[#2ab7f6] rounded-bl-sm transition-colors duration-500" />
+              <span className="pointer-events-none absolute -bottom-2.5 -right-2.5 h-4 w-4 border-b-[1.5px] border-r-[1.5px] border-gray-300 group-hover:border-[#2ab7f6] rounded-br-sm transition-colors duration-500" />
 
-              {/* Bisel fino estilo glass alrededor de la imagen */}
-              <div className="relative rounded-[2.2rem] p-2 bg-gradient-to-br from-white via-gray-50/90 to-sky-50/60 ring-1 ring-black/[0.06] shadow-[0_24px_65px_-16px_rgba(8,10,156,0.14)]">
-                <div className="relative w-full aspect-[16/10] rounded-[1.7rem] overflow-hidden bg-[#F5F5F7]">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeSlide.id}
-                      initial={{ opacity: 0, scale: 1.02 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.45, ease: EASE }}
-                      className="relative w-full h-full"
-                    >
-                      <Image
-                        src={activeSlide.image}
-                        alt={activeSlide.label}
-                        fill
-                        priority
-                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                      />
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
+              <motion.div
+                style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+                className="relative w-full aspect-[16/10] rounded-[1.75rem] overflow-hidden bg-[#F5F5F7] shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14)] will-change-transform"
+              >
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeSlide.id}
+                    initial={{ opacity: 0, scale: 1.02 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45, ease: EASE }}
+                    className="relative w-full h-full"
+                  >
+                    <Image
+                      src={activeSlide.image}
+                      alt={activeSlide.label}
+                      fill
+                      priority
+                      className="object-cover object-center"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Reflejo especular suave que sigue el cursor */}
+                <div
+                  className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+                  style={{
+                    opacity: sheenPos.active ? 1 : 0,
+                    background: `radial-gradient(420px circle at ${sheenPos.x}% ${sheenPos.y}%, rgba(255,255,255,0.22), transparent 60%)`,
+                  }}
+                />
+              </motion.div>
             </div>
           </motion.div>
         </div>
