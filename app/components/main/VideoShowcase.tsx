@@ -36,17 +36,30 @@ const APPLE_EASE = [0.16, 1, 0.3, 1] as const;
 function AutoplayVideoCard({ video, index }: { video: VideoItem; index: number }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const userPausedRef = useRef(false);
 
   useEffect(() => {
     const el = containerRef.current;
-    const vid = videoRef.current;
-    if (!el || !vid) return;
+    if (!el) return;
 
-    const observer = new IntersectionObserver(
+    const loadObserver = new IntersectionObserver(
       ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          loadObserver.disconnect();
+        }
+      },
+      { rootMargin: "250px" }
+    );
+    loadObserver.observe(el);
+
+    const playObserver = new IntersectionObserver(
+      ([entry]) => {
+        const vid = videoRef.current;
+        if (!vid) return;
         if (entry.isIntersecting) {
           if (!userPausedRef.current) {
             vid
@@ -64,8 +77,11 @@ function AutoplayVideoCard({ video, index }: { video: VideoItem; index: number }
       { threshold: 0.4 }
     );
 
-    observer.observe(el);
-    return () => observer.disconnect();
+    playObserver.observe(el);
+    return () => {
+      loadObserver.disconnect();
+      playObserver.disconnect();
+    };
   }, []);
 
   const togglePlay = () => {
@@ -104,11 +120,11 @@ function AutoplayVideoCard({ video, index }: { video: VideoItem; index: number }
       <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden bg-[#0A0A0B] border border-black/[0.06] shadow-[0_24px_60px_-18px_rgba(15,23,42,0.18)]">
         <video
           ref={videoRef}
-          src={video.src}
+          src={shouldLoad ? video.src : undefined}
           muted={isMuted}
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           onClick={togglePlay}
           className="w-full h-full object-cover cursor-pointer"
         />
