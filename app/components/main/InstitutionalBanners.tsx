@@ -72,8 +72,10 @@ export default function InstitutionalBanners() {
               </span>
             </h3>
             <p className="text-sm sm:text-base text-[#86868b] leading-relaxed">
-              Acompañamos a ARL y empresas en Colombia con rigor técnico, innovación en campo y
-              resultados medibles en SG-SST y PESV.
+              Con más de 11 años de trayectoria y más de 100 empresas clientes, diseñamos productos
+              y estrategias de intervención técnica según el sector económico y nivel de riesgo,
+              respaldando a ARL y organizaciones en su fidelización, posicionamiento y
+              fortalecimiento en SG-SST, PESV y Sistemas Integrados de Gestión.
             </p>
             <div className="pt-2">
               <a

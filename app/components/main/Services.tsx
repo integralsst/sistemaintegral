@@ -19,8 +19,8 @@ const serviceCategories: ServiceCategory[] = [
   {
     id: "gestion-documental",
     icon: <FileText size={28} strokeWidth={1.5} />,
-    title: "Gestión Documental",
-    description: "Estructuración normativa, diseño de políticas y consolidación del SG-SST alineado a la legislación vigente de manera impecable.",
+    title: "Gestión Documental y Sistemas",
+    description: "Consultoría, documentación y auditoría en SG-SST (Decreto 1072 de 2015), ISO 9001, ISO 14001, ISO 45001, MIPG, RUC, NORSOK y NTC 6072:2014.",
     imagePath: "/images/portafolio/banner-lineas.jpg",
     span: "md:col-span-12 lg:col-span-8" // Tarjeta Ancha
   },
@@ -28,7 +28,7 @@ const serviceCategories: ServiceCategory[] = [
     id: "gestion-a-la-intervencion",
     icon: <ShieldCheck size={28} strokeWidth={1.5} />,
     title: "Intervención Operativa",
-    description: "Inspecciones y evaluación continua de riesgos en tiempo real.",
+    description: "Control técnico en campo: alturas, espacios confinados, LOTO, señalización industrial e inspección vehicular PESV.",
     imagePath: "/images/portafolio/espacios-confinados.jpg",
     span: "md:col-span-12 lg:col-span-4" // Tarjeta Cuadrada
   },
@@ -36,7 +36,7 @@ const serviceCategories: ServiceCategory[] = [
     id: "gestion-a-emergencias",
     icon: <Flame size={28} strokeWidth={1.5} />,
     title: "Gestión a Emergencias",
-    description: "Formación táctica de brigadas y simulacros de alta precisión.",
+    description: "Prevención, preparación y respuesta: brigadas, red contra incendios, Planes de Ayuda Mutua y simulacros.",
     imagePath: "/images/portafolio/emergencias-extintores.jpg",
     span: "md:col-span-12 lg:col-span-4" // Tarjeta Cuadrada
   },
@@ -44,7 +44,7 @@ const serviceCategories: ServiceCategory[] = [
     id: "gestion-especializada",
     icon: <Briefcase size={28} strokeWidth={1.5} />,
     title: "Gestión Especializada",
-    description: "Asesoría avanzada en tareas de alto riesgo, riesgo psicosocial, higiene industrial y vigilancia epidemiológica para empresas.",
+    description: "Equipos interdisciplinarios en Psicología Ocupacional, Ergonomía, Ingeniería Química, Eléctrica y Mecánica, Gestión Ambiental, Realidad Virtual y Derecho Laboral.",
     imagePath: "/images/portafolio/riesgo-electrico.jpg",
     span: "md:col-span-12 lg:col-span-8" // Tarjeta Ancha
   }
@@ -104,7 +104,7 @@ export default function Services() {
             variants={headerVariants}
             className="text-[#86868b] text-lg md:text-2xl font-normal max-w-2xl leading-relaxed tracking-tight"
           >
-            Nuestros módulos especializados cubren cada ángulo del SG-SST, transformando la burocracia en una ventaja competitiva automatizada.
+            Soluciones técnicas, jurídicas y operativas que integran SG-SST, PESV y estándares internacionales según el sector económico y nivel de riesgo de cada organización.
           </motion.p>
         </motion.div>
 

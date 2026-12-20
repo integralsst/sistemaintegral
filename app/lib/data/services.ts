@@ -12,53 +12,60 @@ export interface ServiceCategory {
 export const servicesData: Record<string, ServiceCategory> = {
   "gestion-documental": {
     id: "gestion-documental",
-    title: "Gestión Documental",
-    description: "Estructuración normativa, diseño de políticas, reglamentos y consolidación del SG-SST alineado a la legislación vigente.",
+    title: "Gestión Documental y Sistemas Integrados",
+    description: "Consultoría, asesoría, documentación y auditoría en SG-SST y Sistemas Integrados de Gestión alineados a normatividad nacional e internacional.",
     items: [
-      "Diseño y actualización del SG-SST",
-      "Creación de políticas y reglamentos",
-      "Elaboración de matrices de peligros e identificación de requisitos legales",
-      "Diseño de planes de emergencia"
+      "Implementación, mantenimiento y auditoría del SG-SST (Decreto 1072 de 2015 y Resolución 0312)",
+      "Consultoría en Sistemas Integrados de Gestión: ISO 9001, ISO 14001 e ISO 45001",
+      "Asesoría en MIPG, ISO 37001:2016, ISO 17025:2017, RUC, NORSOK y Responsabilidad Social",
+      "Auditorías técnicas a centros de entrenamiento en trabajo en alturas (NTC 6072:2014)",
+      "Elaboración de matrices de peligros, valoración de riesgos y matrices de requisitos legales",
+      "Formación y fortalecimiento de competencias para auditores internos"
     ],
-    // Asegúrate de que los nombres coincidan con los archivos en tu carpeta public/images/
     bannerImage: "/images/portafolio/banner-lineas.jpg", 
     verticalImage: "/images/portafolio/portafolio-hero.jpg"
   },
   "gestion-a-la-intervencion": {
     id: "gestion-a-la-intervencion",
-    title: "Gestión de la Intervención",
-    description: "Ejecución de inspecciones, controles operativos locativos y evaluación continua de riesgos en el entorno de trabajo.",
+    title: "Gestión de la Intervención Operativa",
+    description: "Ejecución de estrategias técnicas de control del riesgo en sitio, tareas de alto riesgo, seguridad industrial y Plan Estratégico de Seguridad Vial (PESV).",
     items: [
-      "Inspecciones de seguridad y salud en el trabajo",
-      "Investigación de accidentes e incidentes de trabajo",
-      "Evaluación de puestos de trabajo",
-      "Seguimiento a las recomendaciones médicas"
+      "Intervención y soluciones certificadas de ingeniería en Trabajo en Alturas y Espacios Confinados",
+      "Inspección técnica de equipos de protección contra caídas y acceso a espacios confinados",
+      "Elaboración e implementación de programas de Bloqueo y Etiquetado de energías peligrosas (LOTO)",
+      "Inspecciones de seguridad industrial, señalización y demarcación normativa de áreas",
+      "PESV: inspección de rutas internas y externas, Planes de Manejo de Tránsito (PMT) e inspección vehicular",
+      "Observaciones de comportamiento, evaluaciones teórico-prácticas a conductores e investigación de accidentes"
     ],
     bannerImage: "/images/portafolio/espacios-confinados.jpg",
     verticalImage: "/images/portafolio/seguridad-industrial.jpg"
   },
   "gestion-a-emergencias": {
     id: "gestion-a-emergencias",
-    title: "Gestión de Emergencias",
-    description: "Preparación táctica mediante formación de brigadas, planes de evacuación, simulacros y manejo de contingencias.",
+    title: "Gestión a Emergencias y Contingencias",
+    description: "Asesoría, consultoría, diseño, implementación y entrenamiento práctico en prevención, preparación y respuesta ante emergencias y contingencias.",
     items: [
-      "Formación a brigadas de emergencia",
-      "Simulacros de evacuación y rescate",
-      "Inspección de equipos de emergencia (extintores, botiquines, etc.)",
-      "Elaboración de planes de contingencia"
+      "Formación y entrenamiento táctico a brigadas de emergencia (RCP, primeros auxilios y rescate)",
+      "Inspección técnica de equipos de emergencia y sistemas contra incendios, incluida la red contra incendios",
+      "Asesoría en el diseño y desarrollo de Planes de Ayuda Mutua (PAM) y espacios cardioprotegidos (DEA)",
+      "Formación de brigadas en atención de emergencias con materiales peligrosos (MATPEL)",
+      "Diseño, planeación y ejecución de simulacros de evacuación, rescate vehicular y control de incendios",
+      "Apoyo logístico integral en Semana de la Salud, congresos y jornadas masivas de entrenamiento"
     ],
     bannerImage: "/images/portafolio/emergencias-extintores.jpg",
     verticalImage: "/images/portafolio/brigada-rcp.jpg"
   },
   "gestion-especializada": {
     id: "gestion-especializada",
-    title: "Gestión Especializada",
-    description: "La Gestión especializada se fundamenta en la prestación de servicios técnicos y estratégicos por parte de profesionales interdisciplinarios, especialistas en seguridad y salud en el trabajo, orientados a brindar soluciones de alto valor.",
+    title: "Gestión Especializada e Interdisciplinaria",
+    description: "Soluciones técnicas, jurídicas y operativas ejecutadas por profesionales especialistas para empresas y Administradoras de Riesgos Laborales (ARL), adaptadas al sector económico y gestión del riesgo.",
     items: [
-      "Soporte técnico calificado para la toma de decisiones empresariales",
-      "Servicios estratégicos y operativos para Administradoras de Riesgos Laborales (ARL)",
-      "Fortalecimiento integral y auditoría de los sistemas de gestión",
-      "Intervención especializada con equipos profesionales interdisciplinarios"
+      "Psicología Ocupacional: prevención del riesgo psicosocial, protocolos de salud mental, Comités de Convivencia y prevención de acoso laboral y sexual",
+      "Ingeniería Química: almacenamiento seguro de sustancias y matrices de compatibilidad de productos químicos",
+      "Ingeniería Eléctrica, Ingeniería Mecánica, Ergonomía y control de Riesgo Biológico",
+      "Gestión Ambiental: auditorías de cumplimiento legal ambiental, investigación de incidentes ambientales y RSC",
+      "Innovación pedagógica con Realidad Virtual (SST, Habilidades Blandas y Bienestar Laboral) y actividades lúdicas",
+      "Asesoría en Derecho Laboral y Comercial y soporte técnico estratégico para empresas afiliadas a ARL"
     ],
     bannerImage: "/images/portafolio/riesgo-electrico.jpg",
     verticalImage: "/images/portafolio/vr-simulacion.jpg"

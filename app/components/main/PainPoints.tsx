@@ -29,7 +29,7 @@ export default function PainPointsInteractive() {
     risk: {
       tag: "El costo de la inacción",
       title: "Gestión Deficiente",
-      description: "El incumplimiento del SG-SST expone a su organización a riesgos financieros irreversibles. El futuro no debe dejarse al azar.",
+      description: "El incumplimiento del SG-SST, PESV y controles en tareas de alto riesgo expone a su organización a sanciones administrativas, siniestralidad y pasivos jurídicos críticos.",
       icon: <AlertTriangle className="w-12 h-12 text-red-500" />,
       themeStyles: {
         bg: "#FFFFFF",
@@ -40,15 +40,15 @@ export default function PainPointsInteractive() {
         tagBg: "bg-red-50 text-red-600",
       },
       items: [
-        { id: "r1", icon: Scale, title: "Sanciones Legales", desc: "Multas severas o cierre temporal del establecimiento.", color: "text-red-500", bg: "bg-red-50/50" },
-        { id: "r2", icon: TrendingDown, title: "Sobrecostos ARL", desc: "Incremento exponencial en las tasas de cotización.", color: "text-red-500", bg: "bg-red-50/50" },
-        { id: "r3", icon: Users, title: "Demandas", desc: "Exposición ante accidentes o enfermedades laborales.", color: "text-red-500", bg: "bg-red-50/50" }
+        { id: "r1", icon: Scale, title: "Sanciones Ministerio del Trabajo", desc: "Multas hasta de 500 SMMLV o suspensión de actividades por incumplimiento normativo.", color: "text-red-500", bg: "bg-red-50/50" },
+        { id: "r2", icon: TrendingDown, title: "Siniestralidad y Costos ARL", desc: "Aumento de accidentalidad, ausentismo laboral e impacto en tasas de cotización.", color: "text-red-500", bg: "bg-red-50/50" },
+        { id: "r3", icon: Users, title: "Responsabilidad Civil y Laboral", desc: "Exposición jurídica por culpa patronal ante accidentes de trabajo o enfermedades laborales.", color: "text-red-500", bg: "bg-red-50/50" }
       ]
     },
     solution: {
-      tag: "Blindaje de alta precisión",
-      title: "Sistema Integral",
-      description: "Asumimos la carga operativa y técnica. Garantizamos la protección de sus empleados y la rentabilidad de su negocio.",
+      tag: "Blindaje técnico e interdisciplinario",
+      title: "Sistema Integral SIS",
+      description: "Integramos ingeniería, psicología ocupacional, derecho laboral y gestión operativa para proteger el talento humano, superar auditorías y fortalecer la continuidad del negocio.",
       icon: <ShieldCheck className="w-12 h-12 text-blue-500" />,
       themeStyles: {
         bg: "#09090B",
@@ -59,9 +59,9 @@ export default function PainPointsInteractive() {
         tagBg: "bg-blue-900/30 text-blue-400",
       },
       items: [
-        { id: "s1", icon: CheckCircle2, title: "Cumplimiento 100%", desc: "Auditorías superadas sin hallazgos ni multas.", color: "text-blue-400", bg: "bg-white/5 border-white/5" },
-        { id: "s2", icon: TrendingUp, title: "Optimización", desc: "Reducción de ausentismo y máxima productividad.", color: "text-blue-400", bg: "bg-white/5 border-white/5" },
-        { id: "s3", icon: ShieldCheck, title: "Tranquilidad", desc: "Delegación total de la responsabilidad técnica.", color: "text-blue-400", bg: "bg-white/5 border-white/5" }
+        { id: "s1", icon: CheckCircle2, title: "Cumplimiento Normativo Integral", desc: "Trazabilidad verificable en Decreto 1072, ISO 45001, PESV, RUC y NORSOK.", color: "text-blue-400", bg: "bg-white/5 border-white/5" },
+        { id: "s2", icon: TrendingUp, title: "Control Efectivo del Riesgo", desc: "Intervención en campo en alturas, espacios confinados, LOTO, riesgo químico y psicosocial.", color: "text-blue-400", bg: "bg-white/5 border-white/5" },
+        { id: "s3", icon: ShieldCheck, title: "Respaldo Técnico para Empresas y ARL", desc: "Más de 11 años de experiencia y equipo especialista acompañando cada auditoría.", color: "text-blue-400", bg: "bg-white/5 border-white/5" }
       ]
     }
   };

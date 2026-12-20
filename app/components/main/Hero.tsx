@@ -79,8 +79,8 @@ export default function Hero() {
             </h1>
 
             <p className="text-[#86868b] text-base sm:text-lg leading-relaxed max-w-lg mb-8">
-              Implementamos, auditamos y fortalecemos tu sistema de seguridad y salud en el trabajo
-              con precisión técnica y sin reprocesos.
+              Más de 11 años diseñando, implementando y auditando SG-SST, PESV, Sistemas Integrados
+              de Gestión e intervención técnica de riesgos laborales para empresas y ARL en Colombia.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">

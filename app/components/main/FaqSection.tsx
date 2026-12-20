@@ -26,23 +26,23 @@ const layoutTransition: Transition = {
 const faqs = [
   {
     question: "¿Aplica la normativa del SG-SST para mi empresa si somos menos de 10 empleados?",
-    answer: "Absolutamente. La Resolución 0312 establece que el SG-SST es obligatorio para todo empleador en Colombia, sin importar el tamaño. Lo que cambia es la cantidad de estándares a cumplir, aplicando un modelo proporcional a su nivel de riesgo y número de trabajadores."
+    answer: "Sí. El Decreto 1072 de 2015 y la Resolución 0312 de 2019 establecen que el SG-SST es obligatorio para todo empleador en Colombia sin excepción. El alcance de los estándares mínimos se ajusta de forma proporcional al número de trabajadores y al nivel de riesgo (I a V) de su actividad económica."
   },
   {
-    question: "¿Qué soportes legales debo tener para las capacitaciones de mi personal?",
-    answer: "El Decreto 1072 exige mantener soportes documentales inalterables (firmas, registros de asistencia, evaluaciones) que evidencien la inducción, reinducción y capacitación específica. Sin estos registros, ante el Ministerio, la capacitación nunca existió."
+    question: "¿Además del SG-SST, acompañan Sistemas Integrados de Gestión, PESV y auditorías especializadas?",
+    answer: "Sí. Nuestro equipo interdisciplinario brinda consultoría, documentación y auditoría en ISO 9001, ISO 14001, ISO 45001, MIPG, ISO 37001:2016, ISO 17025:2017, RUC, NORSOK, Responsabilidad Social, Plan Estratégico de Seguridad Vial (PESV) y auditorías a centros de entrenamiento en alturas bajo la NTC 6072:2014."
   },
   {
-    question: "¿Cuánto tiempo toma diseñar e implementar el sistema desde cero?",
-    answer: "El diseño documental y diagnóstico inicial de alta precisión toma entre 4 y 6 semanas. A partir de ahí, desplegamos un plan de trabajo anual de ejecución iterativa, integrándose a su operación sin detener la productividad de su empresa."
+    question: "¿Qué cobertura técnica ofrecen en tareas de alto riesgo y seguridad industrial?",
+    answer: "Intervenimos trabajo en alturas y espacios confinados (incluyendo soluciones certificadas de ingeniería e inspección de equipos contra caídas), diseño e implementación de sistemas de Bloqueo y Etiquetado (LOTO), almacenamiento seguro y matrices de compatibilidad química, riesgo eléctrico y mecánico, y señalización normativa."
   },
   {
-    question: "¿Qué pasa si el Ministerio de Trabajo me visita y no tengo el sistema actualizado?",
-    answer: "Se expone a un riesgo financiero crítico. Las sanciones van desde multas acumulativas (que pueden superar los 500 SMMLV) hasta el cierre temporal o definitivo de su operación por incumplimiento grave de la normatividad vigente."
+    question: "¿Qué soportes legales exige el Ministerio del Trabajo en capacitaciones y vigilancia psicosocial?",
+    answer: "El Decreto 1072 exige evidencia documental trazable de inducción, reinducción, programas de intervención en salud mental, prevención del riesgo psicosocial, funcionamiento de COPASST y Comités de Convivencia Laboral, así como protocolos vigentes frente al acoso laboral y sexual."
   },
   {
-    question: "¿Ustedes representan a mi empresa ante la ARL?",
-    answer: "Sí. Actuamos como su escudo técnico y legal. Gestionamos reportes, radicaciones y auditorías directamente con su Administradora de Riesgos Laborales, garantizando que usted reciba el 100% de la cobertura y beneficios."
+    question: "¿Trabajan directamente con Administradoras de Riesgos Laborales (ARL) y empresas afiliadas?",
+    answer: "Sí. Con más de 11 años de trayectoria y más de 100 empresas clientes, diseñamos y ejecutamos estrategias de intervención técnica, formación a brigadas, red contra incendios, simulacros, Realidad Virtual y apoyo logístico en Semana de la Salud tanto para empresas directas como para aliados ARL."
   }
 ];
 

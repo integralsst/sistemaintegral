@@ -21,15 +21,15 @@ const BANNERS: PortfolioBanner[] = [
   {
     id: "vr-simulacion",
     image: "/images/portafolio/vr-simulacion.jpg",
-    title: "Simuladores VR y Seguridad Vial",
-    subtitle: "Entrenamiento inmersivo en realidad virtual y conducción segura.",
+    title: "Realidad Virtual · SST y Seguridad Vial",
+    subtitle: "Simuladores inmersivos para prevención de riesgos, PESV y habilidades blandas.",
     category: "VR y PESV",
     detail:
-      "Llevamos visores de realidad virtual y simuladores de conducción directamente a tu empresa para entrenar decisiones críticas en entornos controlados, sin exponer a tu equipo a riesgos reales.",
+      "Llevamos visores de realidad virtual y simuladores de conducción directamente a tu empresa para entrenar decisiones críticas en seguridad vial, SST y bienestar laboral sin exponer a tu equipo a riesgos reales.",
     highlights: [
-      "Escenarios inmersivos de prevención vial y PESV",
-      "Retroalimentación inmediata sobre hábitos de riesgo",
-      "Alta recordación frente a capacitaciones tradicionales",
+      "Escenarios inmersivos de prevención vial, PESV y PMT",
+      "Módulos de SST, habilidades blandas y bienestar laboral",
+      "Evaluación práctica e inmediata de hábitos de riesgo",
     ],
   },
   {
@@ -119,15 +119,15 @@ const BANNERS: PortfolioBanner[] = [
   {
     id: "seguridad-industrial",
     image: "/images/portafolio/seguridad-industrial.jpg",
-    title: "Seguridad Industrial y Señalización",
-    subtitle: "Demarcación normativa, maquinaria e inspecciones técnicas.",
+    title: "Seguridad Industrial, LOTO y Señalización",
+    subtitle: "Bloqueo y etiquetado de energías peligrosas, inspecciones y demarcación.",
     category: "Ingeniería",
     detail:
-      "Intervención técnica en plantas y talleres para estandarizar señalización de seguridad, verificar guardas de maquinaria y reducir exposición a riesgos mecánicos y locativos.",
+      "Intervención técnica en plantas y talleres para implementar sistemas de Bloqueo y Etiquetado (LOTO), estandarizar señalización y demarcación de áreas y controlar riesgos mecánicos, químicos y locativos.",
     highlights: [
-      "Diagnóstico de señalización y demarcación industrial",
-      "Inspección técnica de equipos y zonas críticas",
-      "Planes de cierre de hallazgos con trazabilidad",
+      "Elaboración y capacitación en sistema de Bloqueo y Etiquetado (LOTO)",
+      "Inspecciones de seguridad, señalización y demarcación normativa",
+      "Almacenamiento seguro y matrices de compatibilidad química",
     ],
   },
   {
@@ -265,8 +265,8 @@ export default function PortfolioShowcase() {
               </span>
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#86868b] leading-relaxed">
-              Explora cómo llevamos la seguridad y salud en el trabajo a la práctica real en cada
-              organización.
+              Intervenciones técnicas, formación experiencial y apoyo logístico en campo para
+              empresas y convenios ARL en todo el país.
             </p>
           </div>
 

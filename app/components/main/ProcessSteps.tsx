@@ -31,53 +31,53 @@ const APPLE_EASE = [0.16, 1, 0.3, 1] as const;
 const steps: ProcessStep[] = [
   {
     id: "01",
-    phase: "Fase 01",
-    title: "Diagnóstico Inicial",
+    phase: "Fase 01 · Planear",
+    title: "Diagnóstico Normativo y de Riesgo",
     description:
-      "Evaluación milimétrica frente al Decreto 1072 y Resolución 0312. Mapeamos sus vulnerabilidades legales sin fricciones en su operación.",
+      "Evaluación técnica frente al Decreto 1072 de 2015, Resolución 0312, PESV y estándares aplicables (ISO 45001, RUC, NORSOK). Identificamos brechas legales y operativas según su sector económico.",
     deliverables: [
-      "Evaluación de estándares mínimos",
-      "Mapa de brechas normativas",
-      "Plan de choque priorizado",
+      "Evaluación inicial de estándares mínimos y línea base",
+      "Matriz de identificación de peligros y valoración de riesgos",
+      "Plan de trabajo anual y hoja de ruta priorizada",
     ],
     icon: Search,
   },
   {
     id: "02",
-    phase: "Fase 02",
-    title: "Diseño Estratégico",
+    phase: "Fase 02 · Diseñar",
+    title: "Arquitectura del Sistema e Ingeniería",
     description:
-      "Arquitectura de matrices de riesgo y políticas corporativas. No usamos plantillas; construimos un blindaje a la medida de su empresa.",
+      "Estructuración a la medida de documentación SG-SST, Planes de Manejo de Tránsito (PMT), programas LOTO, matrices de compatibilidad química y protocolos de salud mental y acoso laboral.",
     deliverables: [
-      "Matriz de peligros y valoración",
-      "Políticas y documentación SG-SST",
-      "Cronograma anual de intervención",
+      "Sistemas Integrados (ISO 9001, 14001, 45001 y MIPG)",
+      "Programas de tareas de alto riesgo: alturas y espacios confinados",
+      "Planes de prevención, preparación y respuesta ante emergencias",
     ],
     icon: PenTool,
   },
   {
     id: "03",
-    phase: "Fase 03",
-    title: "Implementación",
+    phase: "Fase 03 · Hacer",
+    title: "Intervención Operativa y Formación",
     description:
-      "Despliegue táctico. Capacitamos a su equipo y consolidamos comités operativos (COPASST), transformando la teoría legal en cultura organizacional.",
+      "Despliegue en campo con equipo interdisciplinario: conformación de COPASST y Comités de Convivencia, entrenamiento a brigadas, simulacros, actividades lúdicas y Realidad Virtual.",
     deliverables: [
-      "Conformación de comités y brigadas",
-      "Capacitaciones y experiencias en campo",
-      "Ejecución de controles operativos",
+      "Inspecciones técnicas, red contra incendios y equipos contra caídas",
+      "Formación en SST, habilidades blandas y simuladores VR",
+      "Apoyo logístico en Semana de la Salud y jornadas masivas",
     ],
     icon: Users,
   },
   {
     id: "04",
-    phase: "Fase 04",
-    title: "Auditoría Continua",
+    phase: "Fase 04 · Verificar y Actuar",
+    title: "Auditoría y Mejora Continua",
     description:
-      "Monitoreo constante mediante indicadores de alta precisión. Garantizamos la mejora continua y blindamos su empresa ante inspecciones.",
+      "Verificación independiente del cumplimiento legal, técnico y ambiental bajo ciclo PHVA. Blindamos su operación ante inspecciones del Ministerio del Trabajo, ARL y certificadoras.",
     deliverables: [
-      "Indicadores de gestión y trazabilidad",
-      "Auditoría interna y revisión gerencial",
-      "Acompañamiento ante entes de control",
+      "Auditorías SG-SST, cumplimiento ambiental y NTC 6072:2014",
+      "Indicadores de estructura, proceso, resultado y trazabilidad",
+      "Acompañamiento técnico-jurídico y cierre de hallazgos",
     ],
     icon: Activity,
   },
@@ -128,8 +128,8 @@ export default function FluidProcessSteps() {
             </h2>
           </div>
           <p className="text-base sm:text-lg text-[#86868b] font-medium max-w-sm leading-relaxed">
-            Metodología de alta precisión en 4 fases para la protección legal y operativa de su
-            organización.
+            Metodología estructurada bajo ciclo PHVA en 4 fases para el control técnico, legal y
+            operativo de los riesgos laborales en su organización.
           </p>
         </motion.div>
 
