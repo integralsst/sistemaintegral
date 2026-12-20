@@ -15,11 +15,10 @@ const Instagram = ({ className, strokeWidth = 1.5 }: { className?: string, strok
   </svg>
 );
 
-const Linkedin = ({ className, strokeWidth = 1.5 }: { className?: string, strokeWidth?: number }) => (
+const Youtube = ({ className, strokeWidth = 1.5 }: { className?: string, strokeWidth?: number }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-    <rect width="4" height="12" x="2" y="9"/>
-    <circle cx="4" cy="4" r="2"/>
+    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+    <path d="m10 15 5-3-5-3z" />
   </svg>
 );
 
@@ -175,8 +174,8 @@ export default function Navbar() {
               <a href="https://www.instagram.com/sis_sgsst/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={`p-2 bg-transparent rounded-full transition-all duration-300 ${iconClass} ${hoverBgClass}`}>
                 <Instagram className="w-5 h-5" />
               </a>
-              <a href="#" className={`p-2 bg-transparent rounded-full transition-all duration-300 ${iconClass} ${hoverBgClass}`}>
-                <Linkedin className="w-5 h-5" />
+              <a href="https://www.youtube.com/@sisriesgoslaborales3451" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className={`p-2 bg-transparent rounded-full transition-all duration-300 ${iconClass} ${hoverBgClass}`}>
+                <Youtube className="w-5 h-5" />
               </a>
             </div>
 
@@ -258,8 +257,8 @@ export default function Navbar() {
                 <a href="https://www.instagram.com/sis_sgsst/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-4 bg-white/10 rounded-full text-white hover:bg-blue-500 transition-colors">
                   <Instagram className="w-6 h-6" />
                 </a>
-                <a href="#" className="p-4 bg-white/10 rounded-full text-white hover:bg-blue-500 transition-colors">
-                  <Linkedin className="w-6 h-6" />
+                <a href="https://www.youtube.com/@sisriesgoslaborales3451" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="p-4 bg-white/10 rounded-full text-white hover:bg-blue-500 transition-colors">
+                  <Youtube className="w-6 h-6" />
                 </a>
               </motion.div>
             </motion.div>

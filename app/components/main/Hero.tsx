@@ -74,7 +74,7 @@ export default function Hero() {
     <section className="relative w-full min-h-[100svh] bg-[#050505] overflow-hidden font-sans">
       
       <motion.div 
-        className="absolute inset-0 z-20 touch-pan-y md:hidden" 
+        className="absolute inset-0 z-10 touch-pan-y md:hidden" 
         drag="x"
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={1}
@@ -107,7 +107,7 @@ export default function Hero() {
         </motion.div>
       </AnimatePresence>
 
-      <div className="absolute inset-0 z-10 flex flex-col justify-end pb-28 md:justify-center md:pt-32 md:pb-16 px-6 md:px-16 container mx-auto pointer-events-none">
+      <div className="absolute inset-0 z-20 flex flex-col justify-end pb-28 md:justify-center md:pt-32 md:pb-16 px-6 md:px-16 container mx-auto pointer-events-none">
         
         <div className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-blue-900/20 blur-[120px] rounded-full -z-10" />
 
@@ -139,22 +139,30 @@ export default function Hero() {
           </motion.p>
           
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 md:gap-5 w-full sm:w-auto items-center">
-            <motion.button 
+            <motion.a 
+              href="https://wa.link/l2whb7"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.96 }}
               transition={buttonSpring}
-              className="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-black font-bold text-[15px] md:text-base shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.6)] transition-shadow"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-white text-black font-bold text-[15px] md:text-base shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.6)] transition-shadow"
             >
               Solicitar Asesoría
-            </motion.button>
-            <motion.button 
+            </motion.a>
+            <motion.a 
+              href="#servicios"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("servicios")?.scrollIntoView({ behavior: "smooth" });
+              }}
               whileHover={{ scale: 1.03, backgroundColor: "rgba(255, 255, 255, 0.1)" }}
               whileTap={{ scale: 0.96 }}
               transition={buttonSpring}
-              className="w-full sm:w-auto px-8 py-4 rounded-full bg-transparent backdrop-blur-md border border-white/30 text-white font-semibold text-[15px] md:text-base transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-transparent backdrop-blur-md border border-white/30 text-white font-semibold text-[15px] md:text-base transition-colors"
             >
               Conocer Servicios
-            </motion.button>
+            </motion.a>
           </motion.div>
         </motion.div>
       </div>
