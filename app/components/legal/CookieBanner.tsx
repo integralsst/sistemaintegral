@@ -4,48 +4,39 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { Cookie, SlidersHorizontal, X } from "lucide-react";
+import { applyConsent, readStoredConsent, saveConsent } from "@/lib/cookie-consent";
 
-const STORAGE_KEY = "sis_cookie_consent_v1";
-const COOKIE_NAME = "sis_cookie_consent";
-const COOKIE_MAX_AGE = 60 * 60 * 24 * 180; // 180 días
-
-interface CookiePreferences {
-  necessary: true;
-  analytics: boolean;
-  marketing: boolean;
-  updatedAt: string;
-}
-
-function readStoredPreferences(): CookiePreferences | null {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<CookiePreferences>;
-    if (typeof parsed.analytics === "boolean" && typeof parsed.marketing === "boolean") {
-      return {
-        necessary: true,
-        analytics: parsed.analytics,
-        marketing: parsed.marketing,
-        updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : new Date().toISOString(),
-      };
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function persistPreferences(prefs: CookiePreferences) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
-  } catch {
-    // Ignorar errores de almacenamiento privado
-  }
-  const value = encodeURIComponent(
-    JSON.stringify({ a: prefs.analytics ? 1 : 0, m: prefs.marketing ? 1 : 0 })
+function AppleToggle({
+  checked,
+  disabled,
+  onChange,
+  label,
+}: {
+  checked: boolean;
+  disabled?: boolean;
+  onChange?: (next: boolean) => void;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      disabled={disabled}
+      onClick={() => !disabled && onChange?.(!checked)}
+      className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 ${
+        disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"
+      } ${checked ? "bg-[#2ab7f6]" : "bg-white/15"}`}
+    >
+      <span
+        className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform duration-200 ${
+          checked ? "translate-x-[18px]" : "translate-x-[3px]"
+        }`}
+      />
+    </button>
   );
-  document.cookie = `${COOKIE_NAME}=${value}; Max-Age=${COOKIE_MAX_AGE}; Path=/; SameSite=Lax`;
 }
 
 export default function CookieBanner() {
@@ -61,16 +52,19 @@ export default function CookieBanner() {
   useEffect(() => {
     if (isInternalRoute) return;
 
-    const existing = readStoredPreferences();
-    if (!existing) {
-      const timer = setTimeout(() => setVisible(true), 600);
-      return () => clearTimeout(timer);
+    const existing = readStoredConsent();
+    if (existing) {
+      applyConsent(existing);
+      return;
     }
+
+    const timer = setTimeout(() => setVisible(true), 600);
+    return () => clearTimeout(timer);
   }, [isInternalRoute]);
 
   useEffect(() => {
     const openListener = () => {
-      const saved = readStoredPreferences();
+      const saved = readStoredConsent();
       if (saved) {
         setAnalytics(saved.analytics);
         setMarketing(saved.marketing);
@@ -85,8 +79,8 @@ export default function CookieBanner() {
 
   if (isInternalRoute) return null;
 
-  const saveAndClose = (nextAnalytics: boolean, nextMarketing: boolean) => {
-    persistPreferences({
+  const commit = (nextAnalytics: boolean, nextMarketing: boolean) => {
+    saveConsent({
       necessary: true,
       analytics: nextAnalytics,
       marketing: nextMarketing,
@@ -104,105 +98,144 @@ export default function CookieBanner() {
         <motion.aside
           role="dialog"
           aria-label="Preferencias de cookies"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 16 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-4 left-4 right-4 sm:left-5 sm:right-auto sm:max-w-md z-[140]"
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 20, scale: 0.98 }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-[420px] z-[140]"
         >
-          <div className="rounded-2xl border border-gray-200/90 bg-white/95 backdrop-blur-xl px-4 py-3.5 shadow-[0_12px_36px_rgba(15,23,42,0.12)] text-gray-900">
-            <div className="flex items-start justify-between gap-3">
-              <p className="text-xs leading-relaxed text-gray-600">
-                Usamos cookies esenciales y analíticas para mejorar tu experiencia. Consulta nuestra{" "}
+          {/* Tarjeta isla oscura a juego con el Footer de SIS */}
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0A0A0B]/95 backdrop-blur-2xl p-5 shadow-[0_24px_60px_rgba(0,0,0,0.35)] text-white">
+            {/* Resplandor sutil en azul SIS */}
+            <div className="pointer-events-none absolute -top-12 -right-12 h-28 w-28 rounded-full bg-[#2ab7f6]/20 blur-2xl" />
+
+            <div className="relative z-10">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/8 border border-white/10 text-[#2ab7f6] shrink-0">
+                    <Cookie className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <h2 className="text-sm font-bold tracking-tight text-white leading-tight">
+                      Cookies y privacidad
+                    </h2>
+                    <p className="text-[11px] text-gray-400">
+                      Tú eliges qué datos compartir
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => commit(false, false)}
+                  aria-label="Cerrar y mantener solo cookies esenciales"
+                  className="p-1.5 rounded-full text-gray-400 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+
+              <p className="mt-3 text-xs leading-relaxed text-gray-300">
+                Usamos cookies esenciales para operar el sitio y opcionales para analizar visitas.
+                Lee nuestra{" "}
                 <Link
                   href="/politica-privacidad"
-                  className="font-semibold text-gray-950 underline underline-offset-2 hover:text-[#080a9c]"
+                  className="font-semibold text-[#2ab7f6] hover:underline underline-offset-2"
                 >
                   Política de Datos
                 </Link>
                 .
               </p>
-              <button
-                type="button"
-                onClick={() => saveAndClose(false, false)}
-                aria-label="Cerrar"
-                className="p-1 rounded-full text-gray-400 hover:text-gray-700 transition-colors cursor-pointer shrink-0"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </div>
 
-            <AnimatePresence initial={false}>
-              {showSettings && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="overflow-hidden"
-                >
-                  <div className="mt-3 pt-3 border-t border-gray-100 space-y-2 text-xs">
-                    <div className="flex items-center justify-between text-gray-500">
-                      <span>Esenciales</span>
-                      <span className="text-[11px] font-medium text-gray-400">Activas</span>
+              {/* Toggles estilo iOS */}
+              <AnimatePresence initial={false}>
+                {showSettings && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-4 pt-3.5 border-t border-white/10 space-y-3 text-xs">
+                      <div className="flex items-center justify-between gap-3">
+                        <div>
+                          <p className="font-semibold text-white">Esenciales</p>
+                          <p className="text-[11px] text-gray-400">Seguridad y funcionamiento base</p>
+                        </div>
+                        <AppleToggle checked disabled label="Cookies esenciales" />
+                      </div>
+
+                      <div className="flex items-center justify-between gap-3">
+                        <div>
+                          <p className="font-semibold text-white">Analíticas</p>
+                          <p className="text-[11px] text-gray-400">Medición de visitas (GA4)</p>
+                        </div>
+                        <AppleToggle
+                          checked={analytics}
+                          onChange={setAnalytics}
+                          label="Cookies analíticas"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between gap-3">
+                        <div>
+                          <p className="font-semibold text-white">Marketing</p>
+                          <p className="text-[11px] text-gray-400">Campañas y Meta Pixel</p>
+                        </div>
+                        <AppleToggle
+                          checked={marketing}
+                          onChange={setMarketing}
+                          label="Cookies de marketing"
+                        />
+                      </div>
                     </div>
-                    <label className="flex items-center justify-between cursor-pointer text-gray-700">
-                      <span>Analíticas</span>
-                      <input
-                        type="checkbox"
-                        checked={analytics}
-                        onChange={(e) => setAnalytics(e.target.checked)}
-                        className="h-3.5 w-3.5 accent-[#0A0A0B] cursor-pointer"
-                      />
-                    </label>
-                    <label className="flex items-center justify-between cursor-pointer text-gray-700">
-                      <span>Marketing</span>
-                      <input
-                        type="checkbox"
-                        checked={marketing}
-                        onChange={(e) => setMarketing(e.target.checked)}
-                        className="h-3.5 w-3.5 accent-[#0A0A0B] cursor-pointer"
-                      />
-                    </label>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-            <div className="mt-3 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => saveAndClose(true, true)}
-                className="rounded-full bg-[#0A0A0B] hover:bg-[#080a9c] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors cursor-pointer"
-              >
-                Aceptar
-              </button>
-
-              {showSettings ? (
+              {/* Acciones */}
+              <div className="mt-4 flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => saveAndClose(analytics, marketing)}
-                  className="rounded-full border border-gray-200 hover:bg-gray-50 px-3.5 py-1.5 text-xs font-semibold text-gray-800 transition-colors cursor-pointer"
+                  onClick={() => commit(true, true)}
+                  className="flex-1 rounded-full bg-white hover:bg-[#2ab7f6] text-[#0A0A0B] px-4 py-2 text-xs font-bold transition-colors cursor-pointer"
                 >
-                  Guardar
+                  Aceptar todas
                 </button>
-              ) : (
+
+                {showSettings ? (
+                  <button
+                    type="button"
+                    onClick={() => commit(analytics, marketing)}
+                    className="flex-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white px-4 py-2 text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    Guardar
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => commit(false, false)}
+                    className="flex-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/10 text-gray-200 px-4 py-2 text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    Solo esenciales
+                  </button>
+                )}
+
                 <button
                   type="button"
-                  onClick={() => saveAndClose(false, false)}
-                  className="rounded-full border border-gray-200 hover:bg-gray-50 px-3.5 py-1.5 text-xs font-medium text-gray-600 transition-colors cursor-pointer"
+                  onClick={() => setShowSettings((prev) => !prev)}
+                  aria-label="Configurar cookies"
+                  title="Configurar cookies"
+                  className={`flex h-8 w-8 items-center justify-center rounded-full border transition-colors cursor-pointer shrink-0 ${
+                    showSettings
+                      ? "border-[#2ab7f6]/50 bg-[#2ab7f6]/15 text-[#2ab7f6]"
+                      : "border-white/10 bg-white/5 text-gray-400 hover:text-white hover:bg-white/10"
+                  }`}
                 >
-                  Esenciales
+                  <SlidersHorizontal className="h-3.5 w-3.5" />
                 </button>
-              )}
-
-              <button
-                type="button"
-                onClick={() => setShowSettings((prev) => !prev)}
-                className="ml-auto text-[11px] font-medium text-gray-400 hover:text-gray-700 transition-colors cursor-pointer"
-              >
-                {showSettings ? "Ocultar" : "Configurar"}
-              </button>
+              </div>
             </div>
           </div>
         </motion.aside>
