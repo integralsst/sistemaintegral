@@ -89,14 +89,6 @@ export default function Services() {
           viewport={{ once: true, margin: "-100px" }}
           className="flex flex-col items-center text-center mb-20 w-full"
         >
-          <motion.div variants={headerVariants} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-600/10 border border-blue-600/15 text-blue-700 font-semibold text-xs md:text-sm tracking-widest uppercase mb-8 backdrop-blur-md">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-600 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
-            </span>
-            Ecosistema Integral
-          </motion.div>
-
           <motion.h2 
             variants={headerVariants}
             className="text-[#1d1d1f] text-4xl sm:text-5xl md:text-7xl font-extrabold leading-[1.05] tracking-tighter mb-6 max-w-4xl"
