@@ -21,7 +21,7 @@ const serviceCategories: ServiceCategory[] = [
     icon: <FileText size={28} strokeWidth={1.5} />,
     title: "Gestión Documental y Sistemas",
     description: "Consultoría, documentación y auditoría en SG-SST (Decreto 1072 de 2015), ISO 9001, ISO 14001, ISO 45001, MIPG, RUC, NORSOK y NTC 6072:2014.",
-    imagePath: "/images/portafolio/banner-lineas.jpg",
+    imagePath: "/images/gestion-documental.webp",
     span: "md:col-span-12 lg:col-span-8" // Tarjeta Ancha
   },
   {
@@ -29,7 +29,7 @@ const serviceCategories: ServiceCategory[] = [
     icon: <ShieldCheck size={28} strokeWidth={1.5} />,
     title: "Intervención Operativa",
     description: "Control técnico en campo: alturas, espacios confinados, LOTO, señalización industrial e inspección vehicular PESV.",
-    imagePath: "/images/portafolio/espacios-confinados.jpg",
+    imagePath: "/images/intervencion.webp",
     span: "md:col-span-12 lg:col-span-4" // Tarjeta Cuadrada
   },
   {
@@ -37,7 +37,7 @@ const serviceCategories: ServiceCategory[] = [
     icon: <Flame size={28} strokeWidth={1.5} />,
     title: "Gestión a Emergencias",
     description: "Prevención, preparación y respuesta: brigadas, red contra incendios, Planes de Ayuda Mutua y simulacros.",
-    imagePath: "/images/portafolio/emergencias-extintores.jpg",
+    imagePath: "/images/emergencias.webp",
     span: "md:col-span-12 lg:col-span-4" // Tarjeta Cuadrada
   },
   {
@@ -45,7 +45,7 @@ const serviceCategories: ServiceCategory[] = [
     icon: <Briefcase size={28} strokeWidth={1.5} />,
     title: "Gestión Especializada",
     description: "Equipos interdisciplinarios en Psicología Ocupacional, Ergonomía, Ingeniería Química, Eléctrica y Mecánica, Gestión Ambiental, Realidad Virtual y Derecho Laboral.",
-    imagePath: "/images/portafolio/riesgo-electrico.jpg",
+    imagePath: "/images/especializada.webp",
     span: "md:col-span-12 lg:col-span-8" // Tarjeta Ancha
   }
 ];
