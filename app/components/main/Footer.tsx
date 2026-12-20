@@ -201,7 +201,7 @@ export default function Footer() {
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Mail size={14} className="text-gray-400 shrink-0" />
-                    <span className="text-gray-400 text-xs md:text-sm font-medium">contacto@sisriesgos.com</span>
+                    <span className="text-gray-400 text-xs md:text-sm font-medium break-all">contacto@sisriesgoslaborales.com</span>
                   </li>
                 </ul>
               </motion.div>

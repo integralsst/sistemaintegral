@@ -66,14 +66,22 @@ export default function PqrPage() {
                   <Mail className="h-4 w-4 text-[#080a9c] mt-0.5 shrink-0" />
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
-                      Correo electrónico
+                      Correos electrónicos
                     </p>
-                    <a
-                      href={`mailto:${SIS_LEGAL.correoPqrsf}`}
-                      className="font-medium text-gray-900 hover:text-[#080a9c]"
-                    >
-                      {SIS_LEGAL.correoPqrsf}
-                    </a>
+                    <div className="flex flex-col gap-0.5 mt-0.5">
+                      <a
+                        href={`mailto:${SIS_LEGAL.correoPqrsf}`}
+                        className="font-medium text-gray-900 hover:text-blue-600 break-all"
+                      >
+                        {SIS_LEGAL.correoPqrsf}
+                      </a>
+                      <a
+                        href={`mailto:${SIS_LEGAL.correoGerencia}`}
+                        className="text-xs font-medium text-blue-600 hover:underline break-all"
+                      >
+                        {SIS_LEGAL.correoGerencia} (Hábeas Data)
+                      </a>
+                    </div>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
