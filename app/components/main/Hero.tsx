@@ -17,6 +17,7 @@ const slides: Slide[] = [
   { id: 4, image: "/images/Banner4.png" },
 ];
 
+const SHOW_HERO_IMAGES = false;
 const SLIDE_DURATION = 6000;
 const APPLE_EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 const SWIPE_CONFIDENCE_THRESHOLD = 10000;
@@ -57,6 +58,7 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
+    if (!SHOW_HERO_IMAGES) return;
     const timer = setInterval(nextSlide, SLIDE_DURATION);
     return () => clearInterval(timer);
   }, [nextSlide]);
@@ -73,39 +75,43 @@ export default function Hero() {
   return (
     <section className="relative w-full min-h-[100svh] bg-[#050505] overflow-hidden font-sans">
       
-      <motion.div 
-        className="absolute inset-0 z-10 touch-pan-y md:hidden" 
-        drag="x"
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={1}
-        onDragEnd={handleDragEnd}
-      />
+      {SHOW_HERO_IMAGES && (
+        <>
+          <motion.div 
+            className="absolute inset-0 z-10 touch-pan-y md:hidden" 
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={1}
+            onDragEnd={handleDragEnd}
+          />
 
-      <AnimatePresence initial={false}>
-        <motion.div
-          key={currentSlide}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.2, ease: "easeInOut" }}
-          className="absolute inset-0 w-full h-full z-0 pointer-events-none"
-        >
-          <div className="w-full h-full relative">
-            <Image
-              src={slides[currentSlide].image}
-              alt={`Banner SG-SST ${slides[currentSlide].id}`}
-              fill
-              className="object-cover object-[center_top] md:object-center"
-              priority={currentSlide === 0}
-              sizes="100vw"
-            />
-            
-            <div className="absolute inset-0 bg-black/15" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-black/40 md:via-transparent to-transparent md:bg-gradient-to-r md:from-black/95 md:via-black/60 md:w-3/4" />
-            <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
-          </div>
-        </motion.div>
-      </AnimatePresence>
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={currentSlide}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.2, ease: "easeInOut" }}
+              className="absolute inset-0 w-full h-full z-0 pointer-events-none"
+            >
+              <div className="w-full h-full relative">
+                <Image
+                  src={slides[currentSlide].image}
+                  alt={`Banner SG-SST ${slides[currentSlide].id}`}
+                  fill
+                  className="object-cover object-[center_top] md:object-center"
+                  priority={currentSlide === 0}
+                  sizes="100vw"
+                />
+                
+                <div className="absolute inset-0 bg-black/15" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-black/40 md:via-transparent to-transparent md:bg-gradient-to-r md:from-black/95 md:via-black/60 md:w-3/4" />
+                <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </>
+      )}
 
       <div className="absolute inset-0 z-20 flex flex-col justify-end pb-28 md:justify-center md:pt-32 md:pb-16 px-6 md:px-16 container mx-auto pointer-events-none">
         
@@ -167,43 +173,47 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <div className="hidden md:flex absolute right-6 bottom-10 md:bottom-12 z-20 gap-4 pointer-events-auto">
-        <motion.button
-          onClick={prevSlide}
-          whileHover={{ scale: 1.1, backgroundColor: "rgba(255, 255, 255, 0.15)" }}
-          whileTap={{ scale: 0.9 }}
-          transition={buttonSpring}
-          className="w-14 h-14 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-2xl border border-white/10 text-white shadow-xl"
-          aria-label="Anterior banner"
-        >
-          <ChevronLeft className="w-6 h-6 opacity-90" />
-        </motion.button>
-        <motion.button
-          onClick={nextSlide}
-          whileHover={{ scale: 1.1, backgroundColor: "rgba(255, 255, 255, 0.15)" }}
-          whileTap={{ scale: 0.9 }}
-          transition={buttonSpring}
-          className="w-14 h-14 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-2xl border border-white/10 text-white shadow-xl"
-          aria-label="Siguiente banner"
-        >
-          <ChevronRight className="w-6 h-6 opacity-90" />
-        </motion.button>
-      </div>
+      {SHOW_HERO_IMAGES && (
+        <>
+          <div className="hidden md:flex absolute right-6 bottom-10 md:bottom-12 z-20 gap-4 pointer-events-auto">
+            <motion.button
+              onClick={prevSlide}
+              whileHover={{ scale: 1.1, backgroundColor: "rgba(255, 255, 255, 0.15)" }}
+              whileTap={{ scale: 0.9 }}
+              transition={buttonSpring}
+              className="w-14 h-14 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-2xl border border-white/10 text-white shadow-xl"
+              aria-label="Anterior banner"
+            >
+              <ChevronLeft className="w-6 h-6 opacity-90" />
+            </motion.button>
+            <motion.button
+              onClick={nextSlide}
+              whileHover={{ scale: 1.1, backgroundColor: "rgba(255, 255, 255, 0.15)" }}
+              whileTap={{ scale: 0.9 }}
+              transition={buttonSpring}
+              className="w-14 h-14 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-2xl border border-white/10 text-white shadow-xl"
+              aria-label="Siguiente banner"
+            >
+              <ChevronRight className="w-6 h-6 opacity-90" />
+            </motion.button>
+          </div>
 
-      <div className="absolute left-1/2 -translate-x-1/2 md:translate-x-0 md:left-16 bottom-8 md:bottom-12 z-20 flex gap-3 pointer-events-auto">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentSlide(index)}
-            className={`h-2 md:h-2.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-              index === currentSlide 
-                ? "bg-white w-6 shadow-[0_0_12px_rgba(255,255,255,0.9)]" 
-                : "bg-white/40 w-2 md:w-2.5 hover:bg-white/70"
-            }`}
-            aria-label={`Ir a la diapositiva ${index + 1}`}
-          />
-        ))}
-      </div>
+          <div className="absolute left-1/2 -translate-x-1/2 md:translate-x-0 md:left-16 bottom-8 md:bottom-12 z-20 flex gap-3 pointer-events-auto">
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentSlide(index)}
+                className={`h-2 md:h-2.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  index === currentSlide 
+                    ? "bg-white w-6 shadow-[0_0_12px_rgba(255,255,255,0.9)]" 
+                    : "bg-white/40 w-2 md:w-2.5 hover:bg-white/70"
+                }`}
+                aria-label={`Ir a la diapositiva ${index + 1}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }
