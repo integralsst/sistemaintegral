@@ -104,25 +104,25 @@ export default function DetalleServicioLayout({ data }: LayoutProps) {
           </Reveal>
         </div>
 
-        {/* CÁPSULA DE IMAGEN (Sin desproporciones, totalmente responsiva) */}
+        {/* CÁPSULA DE IMAGEN (Proporción 16:9 exacta para evitar recortes) */}
         <Reveal delay={0.2}>
-          <div className="w-full aspect-[16/9] lg:aspect-[21/9] bg-gray-100 rounded-[2.5rem] md:rounded-[3rem] relative overflow-hidden mb-24 shadow-[0_20px_60px_rgba(0,0,0,0.08)] border border-gray-200/60 group">
+          <div className="w-full max-w-6xl mx-auto aspect-[16/9] bg-gray-100 rounded-[2rem] md:rounded-[2.75rem] relative overflow-hidden mb-24 shadow-[0_20px_60px_rgba(0,0,0,0.08)] border border-gray-200/60 group">
             <motion.div 
-              initial={{ scale: 1.1 }}
+              initial={{ scale: 1.03 }}
               animate={{ scale: 1 }}
-              transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0 w-full h-full"
             >
               <Image 
                 src={data.bannerImage} 
                 alt={data.title} 
                 fill 
-                className="object-cover transition-transform duration-[2s] ease-out group-hover:scale-105"
+                className="object-cover object-center transition-transform duration-[1.5s] ease-out group-hover:scale-[1.02]"
                 quality={100}
-                sizes="100vw"
+                sizes="(max-width: 1280px) 100vw, 1152px"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent mix-blend-multiply" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent pointer-events-none" />
             </motion.div>
           </div>
         </Reveal>
