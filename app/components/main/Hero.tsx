@@ -77,40 +77,40 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Derecha: Marco editorial único sin ruido visual */}
+          {/* Derecha: Marco editorial único con halo y bisel minimalista */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
             className="lg:col-span-6 w-full"
           >
-            <div className="relative w-full aspect-[16/10] rounded-[2rem] overflow-hidden border border-gray-200/80 bg-[#F5F5F7] shadow-[0_24px_60px_rgba(15,23,42,0.08)]">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeSlide.id}
-                  initial={{ opacity: 0, scale: 1.02 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.4, ease: EASE }}
-                  className="relative w-full h-full"
-                >
-                  <Image
-                    src={activeSlide.image}
-                    alt={activeSlide.label}
-                    fill
-                    priority
-                    className="object-cover object-center"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                  />
-                </motion.div>
-              </AnimatePresence>
+            <div className="relative group">
+              {/* Halo ambiental muy sutil detrás del marco */}
+              <div className="pointer-events-none absolute -inset-3 rounded-[2.6rem] bg-gradient-to-tr from-[#080a9c]/10 via-[#2ab7f6]/12 to-transparent blur-2xl opacity-80 transition-opacity duration-700 group-hover:opacity-100" />
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/50 to-transparent" />
-              <div className="pointer-events-none absolute bottom-4 left-4">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-md px-3.5 py-1 text-xs font-semibold text-gray-900 shadow-sm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#2ab7f6]" />
-                  {activeSlide.label}
-                </span>
+              {/* Bisel fino estilo glass alrededor de la imagen */}
+              <div className="relative rounded-[2.2rem] p-2 bg-gradient-to-br from-white via-gray-50/90 to-sky-50/60 ring-1 ring-black/[0.06] shadow-[0_24px_65px_-16px_rgba(8,10,156,0.14)]">
+                <div className="relative w-full aspect-[16/10] rounded-[1.7rem] overflow-hidden bg-[#F5F5F7]">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeSlide.id}
+                      initial={{ opacity: 0, scale: 1.02 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.45, ease: EASE }}
+                      className="relative w-full h-full"
+                    >
+                      <Image
+                        src={activeSlide.image}
+                        alt={activeSlide.label}
+                        fill
+                        priority
+                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
               </div>
             </div>
           </motion.div>
