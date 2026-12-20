@@ -145,10 +145,10 @@ export default function Footer() {
             </motion.div>
 
             {/* Sub-grid para Enlaces y Operación (Maximiza el espacio horizontal) */}
-            <div className="w-full lg:w-9/12 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+            <div className="w-full lg:w-9/12 grid grid-cols-2 md:grid-cols-12 gap-6 md:gap-8">
               
               {/* Links Corporativos */}
-              <motion.div variants={itemVariants}>
+              <motion.div variants={itemVariants} className="col-span-1 md:col-span-3">
                 <h3 className="text-white font-bold mb-3 tracking-[0.15em] text-[10px] uppercase opacity-50">Compañía</h3>
                 <ul className="space-y-2.5">
                   {companyLinks.map((item, idx) => (
@@ -170,13 +170,13 @@ export default function Footer() {
               </motion.div>
 
               {/* Links Servicios */}
-              <motion.div variants={itemVariants} className="col-span-1 md:col-span-2">
+              <motion.div variants={itemVariants} className="col-span-1 md:col-span-4">
                 <h3 className="text-white font-bold mb-3 tracking-[0.15em] text-[10px] uppercase opacity-50">Intervención</h3>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4">
+                <ul className="space-y-2.5">
                   {serviceLinks.map((item, idx) => (
                     <li key={idx}>
                       <Link href={item.href} className="group flex items-center gap-2 text-gray-400 hover:text-white font-medium transition-colors text-xs md:text-sm">
-                        <span className="line-clamp-1">{item.label}</span>
+                        <span>{item.label}</span>
                       </Link>
                     </li>
                   ))}
@@ -184,29 +184,37 @@ export default function Footer() {
               </motion.div>
 
               {/* Información Operativa */}
-              <motion.div variants={itemVariants} className="col-span-2 md:col-span-1 mt-2 md:mt-0">
+              <motion.div variants={itemVariants} className="col-span-2 md:col-span-5 mt-2 md:mt-0">
                 <h3 className="text-white font-bold mb-3 tracking-[0.15em] text-[10px] uppercase opacity-50">Contacto</h3>
                 <ul className="space-y-3">
                   <li className="flex items-start gap-2.5">
                     <MapPin size={14} className="text-gray-400 shrink-0 mt-0.5" />
-                    <span className="text-gray-400 text-xs md:text-sm font-medium leading-tight">
+                    <span className="text-gray-400 text-xs sm:text-[13px] font-medium leading-snug">
                       Cra. 23 # 79-09 Mz 25 Casa 16, Corales - Pereira
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Phone size={14} className="text-gray-400 shrink-0 mt-0.5" />
-                    <span className="text-gray-400 text-xs md:text-sm font-medium leading-tight">
+                    <span className="text-gray-400 text-xs sm:text-[13px] font-medium leading-snug">
                       300 676 4050 · 310 347 7759
                     </span>
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <Mail size={14} className="text-gray-400 shrink-0" />
-                    <a
-                      href="mailto:contacto@sisriesgoslaborales.com"
-                      className="text-gray-400 hover:text-white transition-colors text-xs md:text-sm font-medium break-all"
-                    >
-                      contacto@sisriesgoslaborales.com
-                    </a>
+                  <li className="flex items-start gap-2.5">
+                    <Mail size={14} className="text-gray-400 shrink-0 mt-0.5" />
+                    <div className="flex flex-col gap-1.5 min-w-0">
+                      <a
+                        href="mailto:gerencia@sisriesgoslaborales.com"
+                        className="text-gray-300 hover:text-white transition-colors text-xs sm:text-[13px] font-medium sm:whitespace-nowrap"
+                      >
+                        gerencia@sisriesgoslaborales.com
+                      </a>
+                      <a
+                        href="mailto:contacto@sisriesgoslaborales.com"
+                        className="text-gray-400 hover:text-white transition-colors text-xs sm:text-[13px] font-medium sm:whitespace-nowrap"
+                      >
+                        contacto@sisriesgoslaborales.com
+                      </a>
+                    </div>
                   </li>
                 </ul>
               </motion.div>
