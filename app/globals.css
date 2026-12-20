@@ -22,3 +22,20 @@ html {
 .markdown-body p { margin-bottom: 1.25rem; font-size: 1.05rem; line-height: 1.75; }
 .markdown-body h2 { font-size: 1.75rem; margin-top: 2rem; margin-bottom: 1rem; color: #1c1917; }
 .markdown-body h3 { font-size: 1.4rem; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #1c1917; }
+
+@keyframes sis-hero-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-sis-marquee {
+  animation: sis-hero-marquee 28s linear infinite;
+}
+
+.animate-sis-marquee:hover {
+  animation-play-state: paused;
+}

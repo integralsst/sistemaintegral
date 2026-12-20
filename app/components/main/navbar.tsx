@@ -65,7 +65,7 @@ export default function Navbar() {
     }
   }, [isMobileMenuOpen]);
 
-  const isTransparentMode = isHome && !isScrolled;
+  const isTransparentMode = false && isHome && !isScrolled;
 
   const navBgClass = isTransparentMode 
     ? "bg-white/5 border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.2)]" 
