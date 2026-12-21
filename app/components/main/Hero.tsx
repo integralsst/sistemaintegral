@@ -154,9 +154,9 @@ export default function Hero() {
         <SlideBackground key={active.id} slide={active} />
       </AnimatePresence>
 
-      {/* Escenario de texto con altura fija (cero brincos entre slides) */}
+      {/* Escenario de texto con altura generosa y cero recortes */}
       <div className="relative z-10 flex-1 flex items-center w-full max-w-[1440px] mx-auto px-5 sm:px-10 md:px-14 lg:px-16">
-        <div className="relative w-full max-w-2xl h-[300px] sm:h-[320px] lg:h-[340px]">
+        <div className="relative w-full max-w-3xl h-[320px] sm:h-[340px] lg:h-[370px]">
               <AnimatePresence initial={false}>
                 <motion.div
                   key={active.id}
@@ -164,7 +164,7 @@ export default function Hero() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.45, ease: EASE }}
-                  className="absolute inset-0 flex flex-col justify-center space-y-4 sm:space-y-5"
+                  className="absolute inset-0 flex flex-col justify-center gap-4 sm:gap-5"
                 >
                   {/* Línea técnica minimalista */}
                   <div className="flex items-center gap-3 text-xs sm:text-sm font-semibold tracking-wide text-blue-600">
@@ -175,16 +175,16 @@ export default function Hero() {
                     <span className="truncate">{active.kicker}</span>
                   </div>
 
-                  {/* Título monumental de 2 líneas exactas */}
-                  <h1 className="text-3xl sm:text-5xl md:text-[3.5rem] lg:text-[4rem] font-black tracking-tighter leading-[1.03] text-[#1d1d1f]">
-                    <span className="block truncate">{active.titleTop}</span>
-                    <span className="block truncate bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500">
+                  {/* Título monumental sin recorte de descendentes */}
+                  <h1 className="text-3xl sm:text-5xl md:text-[3.4rem] lg:text-[3.85rem] font-black tracking-tighter leading-[1.08] text-[#1d1d1f]">
+                    <span className="block">{active.titleTop}</span>
+                    <span className="block pb-1 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500">
                       {active.titleAccent}
                     </span>
                   </h1>
 
-                  {/* Descripción técnica acotada a máximo 3 líneas */}
-                  <p className="text-sm sm:text-base md:text-lg text-[#515154] font-medium leading-relaxed max-w-xl line-clamp-3">
+                  {/* Descripción técnica completa sin recorte vertical */}
+                  <p className="text-sm sm:text-base md:text-lg text-[#515154] font-medium leading-relaxed max-w-2xl">
                     {active.description}
                   </p>
 
